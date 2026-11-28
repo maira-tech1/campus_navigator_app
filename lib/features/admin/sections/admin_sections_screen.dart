@@ -90,8 +90,16 @@ class _Empty extends ConsumerWidget {
             actionLabel: 'Load sample campus',
             onAction: () async {
               final messenger = ScaffoldMessenger.of(context);
+              final write =
+                  ref.read(campusRepositoryProvider).seedSampleCampus();
+              if (ref.read(connectedProvider).value == false) {
+                write.ignore(); // queued; resolves only on server ack
+                messenger.showSnackBar(const SnackBar(
+                    content: Text(AppStrings.savedOffline)));
+                return;
+              }
               try {
-                await ref.read(campusRepositoryProvider).seedSampleCampus();
+                await write;
                 HapticFeedback.lightImpact();
                 messenger.showSnackBar(
                     const SnackBar(content: Text('Sample campus loaded')));

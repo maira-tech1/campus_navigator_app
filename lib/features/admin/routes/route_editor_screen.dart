@@ -523,10 +523,10 @@ class _PermissionBanner extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
+              Icon(
                 Icons.location_disabled_rounded,
                 size: WfSize.iconSm + 4,
-                color: WfColors.warning,
+                color: WfColors.warningOn(context),
               ),
               const SizedBox(width: WfSpace.sm),
               Expanded(

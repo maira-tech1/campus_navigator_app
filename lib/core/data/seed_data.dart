@@ -49,7 +49,10 @@ class _SeedPoint {
   final String? note;
 }
 
-const _mainGate = _SeedPoint(0, -180);
+// Layout traced from OpenStreetMap (campus way 235671345): Main Gate is the
+// south end of the main service road; pins sit on real building footprints
+// and routes follow the mapped service roads and footways.
+const _mainGate = _SeedPoint(-5, -270);
 
 const _seedSections = [
   _SeedSection('Lecture Rooms', 'lecture', [
@@ -59,12 +62,15 @@ const _seedSections = [
       floor: 'Ground',
       room: 'A-101',
       description:
-          'Large lecture room on the ground floor, just past the fountain.',
-      east: -60,
-      north: 40,
+          'Large lecture room on the ground floor, facing the main lawn.',
+      east: -58,
+      north: 17,
       waypoints: [
-        _SeedPoint(0, -60),
-        _SeedPoint(-60, -60, 'Turn left at the fountain'),
+        _SeedPoint(11, -232),
+        _SeedPoint(16, -191),
+        _SeedPoint(23, -115),
+        _SeedPoint(-18, -104),
+        _SeedPoint(-7, -4, 'Turn left at the main lawn'),
       ],
     ),
     _SeedLocation(
@@ -74,9 +80,17 @@ const _seedSections = [
       room: 'B-204',
       description:
           'Lecture room on the 2nd floor, third door on the right from the stairs.',
-      east: 70,
-      north: 60,
-      waypoints: [_SeedPoint(0, -60), _SeedPoint(70, -60)],
+      east: 62,
+      north: 106,
+      waypoints: [
+        _SeedPoint(11, -232),
+        _SeedPoint(16, -191),
+        _SeedPoint(23, -115),
+        _SeedPoint(35, -13),
+        _SeedPoint(39, 25),
+        _SeedPoint(-1, 42),
+        _SeedPoint(9, 131),
+      ],
       destNote: 'Take the main stairs to the 2nd floor',
     ),
   ]),
@@ -88,8 +102,13 @@ const _seedSections = [
       description:
           'Main hall for midterm and final exams. Seating plans are posted at the entrance.',
       east: -120,
-      north: -40,
-      waypoints: [_SeedPoint(0, -60), _SeedPoint(-120, -60)],
+      north: -76,
+      waypoints: [
+        _SeedPoint(11, -232),
+        _SeedPoint(16, -191),
+        _SeedPoint(23, -115),
+        _SeedPoint(-18, -104, 'Turn left towards the Admin Block'),
+      ],
     ),
     _SeedLocation(
       name: 'Exam Hall 2',
@@ -98,8 +117,8 @@ const _seedSections = [
       room: 'C-110',
       description:
           'Smaller exam hall on the 1st floor, used for quizzes and repeat papers.',
-      east: 120,
-      north: 140,
+      east: 135,
+      north: 53,
     ),
   ]),
   _SeedSection("Teachers' Offices", 'office', [
@@ -111,9 +130,17 @@ const _seedSections = [
       personName: 'Head of Department (CS)',
       description:
           'Visit during office hours for approvals, course changes and department queries.',
-      east: 80,
-      north: 70,
-      waypoints: [_SeedPoint(0, -60), _SeedPoint(80, -60)],
+      east: 70,
+      north: 100,
+      waypoints: [
+        _SeedPoint(11, -232),
+        _SeedPoint(16, -191),
+        _SeedPoint(23, -115),
+        _SeedPoint(35, -13),
+        _SeedPoint(39, 25),
+        _SeedPoint(-1, 42),
+        _SeedPoint(9, 131),
+      ],
       destNote: 'Office is at the end of the 1st floor corridor',
     ),
     _SeedLocation(
@@ -124,8 +151,8 @@ const _seedSections = [
       personName: 'Dr. Ahmed Raza',
       description:
           'Faculty office on the 1st floor. Office hours are listed on the door.',
-      east: -50,
-      north: 55,
+      east: -52,
+      north: 62,
     ),
   ]),
   _SeedSection('Labs', 'lab', [
@@ -136,9 +163,15 @@ const _seedSections = [
       room: 'C-003',
       description:
           'Computer lab with 40 workstations, used for programming classes.',
-      east: 110,
-      north: 120,
-      waypoints: [_SeedPoint(0, -60), _SeedPoint(110, -60)],
+      east: 112,
+      north: 15,
+      waypoints: [
+        _SeedPoint(11, -232),
+        _SeedPoint(16, -191),
+        _SeedPoint(23, -115),
+        _SeedPoint(35, -13, 'Turn right onto the footpath'),
+        _SeedPoint(95, -15),
+      ],
       destNote: 'Lab entrance is at the back of Block C',
     ),
     _SeedLocation(
@@ -148,8 +181,8 @@ const _seedSections = [
       room: 'A-010',
       description:
           'Electronics and circuits lab. Bring your lab manual and student card.',
-      east: -80,
-      north: 20,
+      east: -65,
+      north: -5,
     ),
   ]),
 ];

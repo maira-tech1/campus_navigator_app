@@ -185,7 +185,7 @@ class _Trailing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = hasRoute ? AppStrings.routeReady : AppStrings.noRoute;
-    final color = hasRoute ? WfColors.start : WfColors.warning;
+    final color = hasRoute ? WfColors.start : WfColors.warningOn(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [

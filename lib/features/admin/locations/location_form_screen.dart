@@ -237,9 +237,11 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
     final offline = _offline;
-    final write = ref.read(campusRepositoryProvider).saveLocation(location);
+    final repo = ref.read(campusRepositoryProvider);
+    final createdId = _isEdit ? null : repo.newLocationId();
+    final write = repo.saveLocation(location, newId: createdId);
 
-    String? id = widget.locationId;
+    String? id = widget.locationId ?? createdId;
     if (offline) {
       // RTDB futures resolve only on server ack; the write stays queued locally.
       write.ignore();
@@ -770,17 +772,17 @@ class _PositionCard extends StatelessWidget {
             else
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.warning_amber_rounded,
                     size: WfSize.iconSm,
-                    color: WfColors.warning,
+                    color: WfColors.warningOn(context),
                   ),
                   const SizedBox(width: WfSpace.sm),
                   Expanded(
                     child: Text(
                       'No position set yet',
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: WfColors.warning,
+                        color: WfColors.warningOn(context),
                       ),
                     ),
                   ),

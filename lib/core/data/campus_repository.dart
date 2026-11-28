@@ -94,12 +94,16 @@ class CampusRepository {
 
   // ------------------------------------------------------------ locations
 
+  /// A fresh location key, generated locally (works offline).
+  String newLocationId() => _locations.push().key!;
+
   /// Creates the location when `l.id` is empty, otherwise updates it.
+  /// Pass [newId] from [newLocationId] to know the id before the server acks.
   /// Returns the location id.
-  Future<String> saveLocation(CampusLocation l) async {
+  Future<String> saveLocation(CampusLocation l, {String? newId}) async {
     final data = l.toMap()..['updatedAt'] = ServerValue.timestamp;
     if (l.id.isEmpty) {
-      final ref = _locations.push();
+      final ref = newId != null ? _locations.child(newId) : _locations.push();
       data.removeWhere((_, v) => v == null);
       data['createdAt'] = ServerValue.timestamp;
       await ref.set(data);

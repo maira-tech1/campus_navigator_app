@@ -119,8 +119,10 @@ class RouteEditorController extends Notifier<RouteEditorState> {
 
   void undo() {
     if (state.points.isEmpty) return;
+    final points = state.points.sublist(0, state.points.length - 1);
     state = state.copyWith(
-      points: state.points.sublist(0, state.points.length - 1),
+      points: points,
+      usedGps: points.isEmpty ? false : null,
       dirty: true,
     );
   }

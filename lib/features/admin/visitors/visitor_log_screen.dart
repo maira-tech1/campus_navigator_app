@@ -80,12 +80,23 @@ class VisitorLogScreen extends ConsumerWidget {
                 confirmLabel: 'Clear log',
               );
               if (!ok || !context.mounted) return;
-              await ref.read(campusRepositoryProvider).clearVisits();
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Visitor log cleared')),
-                );
+              final messenger = ScaffoldMessenger.of(context);
+              final write = ref.read(campusRepositoryProvider).clearVisits();
+              // RTDB futures resolve only on server ack: never wait offline.
+              if (ref.read(connectedProvider).value == false) {
+                write.ignore();
+              } else {
+                try {
+                  await write;
+                } catch (_) {
+                  messenger.showSnackBar(const SnackBar(
+                      content: Text(AppStrings.somethingWentWrong)));
+                  return;
+                }
               }
+              messenger.showSnackBar(
+                const SnackBar(content: Text('Visitor log cleared')),
+              );
             },
           ),
         ],
