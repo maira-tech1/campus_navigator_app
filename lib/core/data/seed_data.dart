@@ -54,32 +54,18 @@ class _SeedPoint {
 // and routes follow the mapped service roads and footways.
 const _mainGate = _SeedPoint(-5, -270);
 
+// Names, people and room details come from public CUI Wah sources (campus
+// contact directory FA24, ORIC contact page, CUI news, HEC lab list). OSM
+// buildings are unnamed, so which footprint holds which block is an estimate:
+// correct a pin in Admin mode (Edit location > Pick on map) on site.
 const _seedSections = [
   _SeedSection('Lecture Rooms', 'lecture', [
     _SeedLocation(
-      name: 'Room A-101',
-      building: 'Academic Block A',
+      name: 'Lecture Theaters, Academic Block-I',
+      building: 'Academic Block-I',
       floor: 'Ground',
-      room: 'A-101',
       description:
-          'Large lecture room on the ground floor, facing the main lawn.',
-      east: -58,
-      north: 17,
-      waypoints: [
-        _SeedPoint(11, -232),
-        _SeedPoint(16, -191),
-        _SeedPoint(23, -115),
-        _SeedPoint(-18, -104),
-        _SeedPoint(-7, -4, 'Turn left at the main lawn'),
-      ],
-    ),
-    _SeedLocation(
-      name: 'Room B-204',
-      building: 'Academic Block B',
-      floor: '2nd',
-      room: 'B-204',
-      description:
-          'Lecture room on the 2nd floor, third door on the right from the stairs.',
+          'New 125,000 sq ft block, in use since Spring 2025, with lecture theaters and classrooms.',
       east: 62,
       north: 106,
       waypoints: [
@@ -91,16 +77,97 @@ const _seedSections = [
         _SeedPoint(-1, 42),
         _SeedPoint(9, 131),
       ],
-      destNote: 'Take the main stairs to the 2nd floor',
+      destNote: 'Academic Block-I is the large new block ahead',
     ),
-  ]),
-  _SeedSection('Examination Halls', 'exam', [
     _SeedLocation(
-      name: 'Main Examination Hall',
-      building: 'Admin Block',
+      name: 'ECE Classrooms',
+      building: 'Electrical & Computer Engineering Block',
       floor: 'Ground',
       description:
-          'Main hall for midterm and final exams. Seating plans are posted at the entrance.',
+          'Classrooms for the Electrical and Computer Engineering programmes.',
+      east: -58,
+      north: 17,
+      waypoints: [
+        _SeedPoint(11, -232),
+        _SeedPoint(16, -191),
+        _SeedPoint(23, -115),
+        _SeedPoint(-18, -104),
+        _SeedPoint(-7, -4, 'Turn left at the main lawn'),
+      ],
+    ),
+  ]),
+  _SeedSection('Labs', 'lab', [
+    _SeedLocation(
+      name: 'Electronics Lab',
+      building: 'Electrical & Computer Engineering Block',
+      floor: 'Ground',
+      description:
+          "One of the department's major labs, with the Microprocessor, VLSI and DSP labs.",
+      east: -65,
+      north: -5,
+      waypoints: [
+        _SeedPoint(11, -232),
+        _SeedPoint(16, -191),
+        _SeedPoint(23, -115),
+        _SeedPoint(-18, -104),
+        _SeedPoint(-7, -4, 'Turn left at the main lawn'),
+      ],
+      destNote: 'The labs are on the ground floor',
+    ),
+    _SeedLocation(
+      name: 'Electrical Machine and Power Lab',
+      building: 'Electrical & Computer Engineering Block',
+      floor: 'Ground',
+      description:
+          'Electrical machines and power systems lab, listed by HEC as a research facility.',
+      east: -61,
+      north: 86,
+    ),
+  ]),
+  _SeedSection("Teachers' Offices", 'office', [
+    _SeedLocation(
+      name: 'HoD Electrical & Computer Engineering',
+      building: 'Electrical & Computer Engineering Block',
+      floor: '1st',
+      personName: 'Prof. Dr. Muhammad Naeem',
+      description:
+          'Office of the Head of the Electrical & Computer Engineering department.',
+      east: -52,
+      north: 62,
+      waypoints: [
+        _SeedPoint(11, -232),
+        _SeedPoint(16, -191),
+        _SeedPoint(23, -115),
+        _SeedPoint(-18, -104),
+        _SeedPoint(-7, -4, 'Turn left at the main lawn'),
+      ],
+      destNote: 'Take the stairs to the 1st floor',
+    ),
+    _SeedLocation(
+      name: 'HoD Computer Science',
+      building: 'New Faculty Block',
+      personName: 'Prof. Dr. Sheraz Anjum',
+      description:
+          'Office of the Head of the Computer Science department. Ask at the department office for the room.',
+      east: 9,
+      north: -63,
+    ),
+    _SeedLocation(
+      name: 'HoD Civil Engineering',
+      building: 'Civil Engineering Block',
+      personName: 'Hassan Ashraf',
+      description: 'Office of the Head of the Civil Engineering department.',
+      east: 112,
+      north: 15,
+    ),
+  ]),
+  _SeedSection('Administration', 'other', [
+    _SeedLocation(
+      name: "Campus Director's Office",
+      building: 'Admin Block',
+      personName: 'Prof. Dr. Muhammad Abid',
+      description:
+          'Office of the Director, CUI Wah Campus. Visitors report at the Admin Block reception.',
       east: -120,
       north: -76,
       waypoints: [
@@ -111,25 +178,23 @@ const _seedSections = [
       ],
     ),
     _SeedLocation(
-      name: 'Exam Hall 2',
-      building: 'Academic Block C',
-      floor: '1st',
-      room: 'C-110',
+      name: 'ORIC Office',
+      building: 'Admin Block',
+      floor: 'Ground',
+      room: '18',
       description:
-          'Smaller exam hall on the 1st floor, used for quizzes and repeat papers.',
-      east: 135,
-      north: 53,
+          'Office of Research, Innovation and Commercialization: research grants, industry links and patents.',
+      east: -127,
+      north: -76,
     ),
   ]),
-  _SeedSection("Teachers' Offices", 'office', [
+  _SeedSection('Library', 'library', [
     _SeedLocation(
-      name: 'HoD Computer Science Office',
-      building: 'Academic Block B',
-      floor: '1st',
-      room: 'B-115',
-      personName: 'Head of Department (CS)',
+      name: 'Campus Library',
+      building: 'Academic Block-I',
+      floor: 'Ground',
       description:
-          'Visit during office hours for approvals, course changes and department queries.',
+          'Library and study hall for students, faculty and staff. The help desk is at the entrance.',
       east: 70,
       north: 100,
       waypoints: [
@@ -141,48 +206,7 @@ const _seedSections = [
         _SeedPoint(-1, 42),
         _SeedPoint(9, 131),
       ],
-      destNote: 'Office is at the end of the 1st floor corridor',
-    ),
-    _SeedLocation(
-      name: 'Faculty Office A-112',
-      building: 'Academic Block A',
-      floor: '1st',
-      room: 'A-112',
-      personName: 'Dr. Ahmed Raza',
-      description:
-          'Faculty office on the 1st floor. Office hours are listed on the door.',
-      east: -52,
-      north: 62,
-    ),
-  ]),
-  _SeedSection('Labs', 'lab', [
-    _SeedLocation(
-      name: 'Computer Lab 3',
-      building: 'Academic Block C',
-      floor: 'Ground',
-      room: 'C-003',
-      description:
-          'Computer lab with 40 workstations, used for programming classes.',
-      east: 112,
-      north: 15,
-      waypoints: [
-        _SeedPoint(11, -232),
-        _SeedPoint(16, -191),
-        _SeedPoint(23, -115),
-        _SeedPoint(35, -13, 'Turn right onto the footpath'),
-        _SeedPoint(95, -15),
-      ],
-      destNote: 'Lab entrance is at the back of Block C',
-    ),
-    _SeedLocation(
-      name: 'Electronics Lab',
-      building: 'Academic Block A',
-      floor: 'Ground',
-      room: 'A-010',
-      description:
-          'Electronics and circuits lab. Bring your lab manual and student card.',
-      east: -65,
-      north: -5,
+      destNote: 'The help desk is at the library entrance',
     ),
   ]),
 ];
@@ -196,7 +220,7 @@ Map<String, Object?> _wp(double east, double north, [String? note]) {
 }
 
 /// Builds one multi-path update that writes the whole sample campus
-/// (4 sections, 8 locations, 5 routes). [newKey] returns a fresh push key.
+/// (5 sections, 10 locations, 6 routes). [newKey] returns a fresh push key.
 Map<String, Object?> buildSeedUpdate(String Function() newKey) {
   final update = <String, Object?>{};
   final baseOrder = DateTime.now().millisecondsSinceEpoch;

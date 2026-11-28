@@ -17,10 +17,10 @@ void main() {
   Iterable<MapEntry<String, Object?>> under(String p) =>
       update.entries.where((e) => e.key.startsWith('$p/'));
 
-  test('4 sections, 8 locations, 5 routes', () {
-    expect(under('sections').length, 4);
-    expect(under('locations').length, 8);
-    expect(under('routes').length, 5);
+  test('5 sections, 10 locations, 6 routes', () {
+    expect(under('sections').length, 5);
+    expect(under('locations').length, 10);
+    expect(under('routes').length, 6);
   });
 
   test('every location and waypoint is inside the campus', () {

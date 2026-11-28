@@ -5,7 +5,7 @@ campus without the Admin app, so Visitor mode can be tested right away.
 
 | File | What it is |
 |---|---|
-| `sample_campus.json` | 4 sections, 8 locations (2 per section), 5 routes. Same data as `seedSampleCampus()` in `lib/core/data/seed_data.dart`. |
+| `sample_campus.json` | 5 sections, 10 locations, 6 routes, using real CUI Wah names (see Notes). Same data as `seedSampleCampus()` in `lib/core/data/seed_data.dart`. |
 | `database.rules.json` | Realtime Database security rules (contract section 7). |
 
 ## Step 1: Import the sample campus
@@ -46,12 +46,12 @@ What the rules allow:
 
 ## Step 4: What to check
 
-- Home shows 4 sections with counts: Lecture Rooms (2), Examination Halls (2), Teachers' Offices (2), Labs (2).
-- Labs > Computer Lab 3: details show "Route ready" with distance and walking time.
+- Home shows 5 sections with counts: Lecture Rooms (2), Labs (2), Teachers' Offices (3), Administration (2), Library (1).
+- Labs > Electronics Lab: details show "Route ready" with distance and walking time.
 - **Start navigation** > Main Gate > Simulate walk ON > Start: the dot walks the blue route,
   steps change, distance and time fall, arrival card at the end. Try 4x / 8x.
 - Exam Hall 2 and Faculty Office A-112 have no route: they show the direct-path note.
-- Search: "Ahmed" (teacher), "a101" (room), "lab", and "xyz" (no-results message).
+- Search: "Naeem" (HoD ECE), "Sheraz" (HoD CS), "ORIC", "lab", and "xyz" (no-results message).
 - Airplane mode: offline banner appears and the data stays visible.
 - After a visit, the Data tab shows a new entry under `visits` with the name and navigations.
 
@@ -60,4 +60,8 @@ What the rules allow:
 - Generated from `lib/core/data/seed_data.dart` (same data as **Load sample campus**). Positions
   are traced from OpenStreetMap: Main Gate (`AppConfig.mainGate`) at the south end of the main
   service road, pins on real building footprints, routes along mapped paths.
+- Names and people are real, from public CUI Wah sources: blocks (Admin Block, Electrical &
+  Computer Engineering Block, Civil Engineering Block, New Faculty Block, Academic Block-I),
+  HoDs, the Campus Director and ORIC (Admin Block, Ground floor, Room 18). OSM buildings are
+  unnamed, so which footprint is which block is an estimate: fix pins on site in Admin mode.
 - Keys are readable (`seed01`, `seed02`, ...). The app does not depend on key format.
