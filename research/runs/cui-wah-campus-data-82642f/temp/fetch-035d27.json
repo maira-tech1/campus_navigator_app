@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "error": "database is locked",
+  "error_code": "FETCH_ERROR",
+  "timestamp": "2026-11-28T08:54:47.074224+00:00"
+}

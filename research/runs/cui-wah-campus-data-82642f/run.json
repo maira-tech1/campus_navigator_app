@@ -1,0 +1,39 @@
+{
+  "manifest_version": 1,
+  "vault_tag": "cui-wah-campus-data-82642f",
+  "profile": "light",
+  "profile_steps": [
+    "1",
+    "2",
+    "10",
+    "15",
+    "16"
+  ],
+  "status": "running",
+  "started_at": "2026-11-28T08:53:23.047699+00:00",
+  "updated_at": "2026-11-28T08:53:47.233810+00:00",
+  "budget_usd": null,
+  "max_sources": null,
+  "max_notes": null,
+  "counts_force_cleared": 0,
+  "counts_clear_baselines": {},
+  "blocked_on": null,
+  "steps": {
+    "1": {
+      "status": "done",
+      "finished_at": "2026-11-28T08:53:47.216747+00:00"
+    }
+  },
+  "chapters": {},
+  "spend": {
+    "estimated_usd": 0.0,
+    "sources_fetched": 0,
+    "notes_written": 0,
+    "agents_spawned": 0
+  },
+  "levers": {
+    "register": "survey",
+    "inference_depth": "standard",
+    "domain_notes": "Sourcing: primary first \u2014 cuiwah.edu.pk department/facility pages, campus maps, admission prospectus; then OpenStreetMap, Google Maps place listings, Wikimapia, student blogs/YouTube campus tours. Evidence norm: official university pages outrank directories; positions only from OSM/maps. Recency: current academic structure (2023-2026)."
+  }
+}

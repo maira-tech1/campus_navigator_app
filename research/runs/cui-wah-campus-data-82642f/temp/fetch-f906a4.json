@@ -1,0 +1,21 @@
+[INIT].... → Crawl4AI 0.9.5 
+========================================================================
+  Crawl4AI Cloud is live: the same crawler, hosted.
+  Free credit to start, no card. Soft launch: prices can change, what you buy stays yours.
+  Get a key in 10 seconds:  https://crawl4ai.com/?ref=pip
+  The library stays open source, forever.   Hide this banner: CRAWL4AI_NO_CLOUD_NOTICE=1
+========================================================================
+[FETCH]... ↓ https://archive.cuiwah.edu.pk/                                                                       | ✓ | ⏱: 9.31s 
+[SCRAPE].. ◆ https://archive.cuiwah.edu.pk/                                                                       | ✓ | ⏱: 0.10s 
+========================================================================
+  Blocked? Crawl4AI Cloud gets through the hard sites, free credit to start.
+  https://crawl4ai.com/?ref=blocked   Hide this banner: CRAWL4AI_NO_CLOUD_NOTICE=1
+========================================================================
+[ERROR]... × https://archive.cuiwah.edu.pk/                     | Error: Blocked by anti-bot protection: Structural: minimal_text, no_content_elements, script_heavy_shell (5773 bytes, 0 chars visible)
+[COMPLETE] ● https://archive.cuiwah.edu.pk/                                                                       | ✗ | ⏱: 9.44s 
+{
+  "ok": false,
+  "error": "Skipped junk content from https://archive.cuiwah.edu.pk/: Empty or near-empty content.",
+  "error_code": "JUNK_CONTENT",
+  "timestamp": "2026-11-28T08:54:57.960350+00:00"
+}

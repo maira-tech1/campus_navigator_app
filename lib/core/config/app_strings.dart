@@ -3,7 +3,8 @@
 /// Pure Dart (no Flutter imports) so the navigation logic can use it too.
 abstract final class AppStrings {
   // App and modes
-  static const appName = 'Campus Navigator';
+  static const appName = 'CampusWay';
+  static const tagline = 'Find your way around campus';
   static const adminMode = 'Admin mode';
   static const visitorMode = 'Visitor mode';
   static const adminPill = 'ADMIN';
@@ -76,7 +77,7 @@ abstract final class AppStrings {
 
   // Welcome / mode select
   static const welcomeTitle = 'Find any room, office or lab on campus';
-  static const modeQuestion = 'How are you using Campus Navigator today?';
+  static const modeQuestion = 'How are you using CampusWay today?';
   static const iAmVisitor = "I'm a visitor";
   static const iAmVisitorDesc = 'Browse sections, search and get directions';
   static const iAmAdmin = "I'm an admin";

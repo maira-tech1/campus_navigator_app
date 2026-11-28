@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/config/app_strings.dart';
 import 'core/design/app_theme.dart';
+import 'core/widgets/splash_overlay.dart';
 import 'router/app_router.dart';
 
 class App extends ConsumerWidget {
@@ -17,6 +18,7 @@ class App extends ConsumerWidget {
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.system,
       routerConfig: ref.watch(appRouterProvider),
+      builder: (_, child) => SplashOverlay(child: child!),
     );
   }
 }

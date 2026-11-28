@@ -1,0 +1,26 @@
+[INIT].... → Crawl4AI 0.9.5 
+========================================================================
+  Crawl4AI Cloud is live: the same crawler, hosted.
+  Free credit to start, no card. Soft launch: prices can change, what you buy stays yours.
+  Get a key in 10 seconds:  https://crawl4ai.com/?ref=pip
+  The library stays open source, forever.   Hide this banner: CRAWL4AI_NO_CLOUD_NOTICE=1
+========================================================================
+[FETCH]... ↓ https://leadpakistan.com.pk/news/?p=463709                                                           | ✓ | ⏱: 9.79s 
+[SCRAPE].. ◆ https://leadpakistan.com.pk/news/?p=463709                                                           | ✓ | ⏱: 0.11s 
+[COMPLETE] ● https://leadpakistan.com.pk/news/?p=463709                                                           | ✓ | ⏱: 9.93s 
+{
+  "ok": true,
+  "data": {
+    "note_id": "news-lead-pakistan",
+    "title": "News | Lead Pakistan",
+    "url": "https://leadpakistan.com.pk/news/?p=463709",
+    "domain": "leadpakistan.com.pk",
+    "provider": "crawl4ai",
+    "path": "research\\notes\\news-lead-pakistan.md",
+    "word_count": 214,
+    "assets": [],
+    "raw_file": null
+  },
+  "vault": "D:\\projects\\test_app",
+  "timestamp": "2026-11-28T08:54:58.541676+00:00"
+}

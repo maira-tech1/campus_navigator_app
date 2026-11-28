@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "WebSearch|WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/projects/test_app/.hyperresearch/hook.js\""
+          }
+        ]
+      }
+    ]
+  }
+}

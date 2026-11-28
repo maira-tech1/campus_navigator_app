@@ -1,0 +1,39 @@
+{
+  "sub_questions": [
+    "What are the real buildings / academic blocks of COMSATS University Islamabad (CUI), Wah Campus, and what are they called?",
+    "Which departments exist at CUI Wah and in which blocks are they located?",
+    "Which labs, lecture halls, examination halls, library, offices (HoD, admin, student services) and facilities (cafeteria, mosque, auditorium, sports, transport) exist on campus and where?",
+    "Where are the campus gates/entrances and which is the main gate (G.T. Road side)?",
+    "What real people-in-charge (HoD, director, librarian) are publicly listed per department/facility?",
+    "How should the Campus Navigator seed data (sections, locations, routes) be updated and fixed to reflect this real data quickly?"
+  ],
+  "entities": [
+    {"name": "CUI Wah academic blocks/buildings", "type": "category", "required_fields": ["name", "what it houses", "approx position on campus"]},
+    {"name": "CUI Wah departments", "type": "category", "required_fields": ["name", "block", "HoD if public"]},
+    {"name": "Labs, halls, library, offices, facilities", "type": "category", "required_fields": ["name", "block/floor", "section (lecture/exam/office/lab/library/facility)"]},
+    {"name": "Campus gates", "type": "category", "required_fields": ["name", "side/road", "coordinates"]}
+  ],
+  "required_formats": ["tables per entity category", "concrete seed-data update list (section -> locations with building/floor/room/person/description)"],
+  "required_sections": [],
+  "required_section_headings": [
+    "## 1. Campus Layout and Buildings",
+    "## 2. Departments and Their Locations",
+    "## 3. Labs, Halls, Library, Offices and Facilities",
+    "## 4. Gates and Access",
+    "## 5. Seed Data Update for Campus Navigator",
+    "## 6. Confidence and Gaps"
+  ],
+  "time_horizons": ["current (2024-2026)"],
+  "time_periods": [],
+  "scope_conditions": ["COMSATS University Islamabad, Wah Campus only (not Islamabad/Lahore/Abbottabad campuses)", "publicly available data; mark unverified items"],
+  "pipeline_tier": "light",
+  "response_format": "structured",
+  "citation_style": "inline",
+  "levers": {
+    "register": "survey",
+    "register_confidence": "high",
+    "domain_notes": "Sourcing: primary first — cuiwah.edu.pk department/facility pages, campus maps, admission prospectus; then OpenStreetMap, Google Maps place listings, Wikimapia, student blogs/YouTube campus tours. Evidence norm: official university pages outrank directories; positions only from OSM/maps. Recency: current academic structure (2023-2026).",
+    "inference_depth": "standard",
+    "rationale": {"register": "user wants realistic campus data compiled, coverage-shaped", "inference_depth": "public web data is moderate; layout details may need inference from maps"}
+  }
+}

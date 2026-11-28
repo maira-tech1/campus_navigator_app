@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "error": "certificate verification failed for 'https://cuiwah.edu.pk/downloads/FA24/TT/Important Telephone Number.pdf': [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010). If this host is a known cert-broken mirror you trust, set pdf_verify_tls = false under [fetch] in config.toml.",
+  "error_code": "FETCH_ERROR",
+  "timestamp": "2026-11-28T08:54:48.998688+00:00"
+}
