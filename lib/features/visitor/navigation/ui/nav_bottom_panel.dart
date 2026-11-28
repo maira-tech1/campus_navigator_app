@@ -37,17 +37,17 @@ class NavBottomPanel extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _Remaining(args: args),
-              const SizedBox(height: WfSpace.xs),
               _Destination(args: args),
               const SizedBox(height: WfSpace.md),
+              Align(alignment: Alignment.centerLeft, child: _Remaining(args: args)),
+              const SizedBox(height: WfSpace.lg),
               _Progress(args: args),
               const SizedBox(height: WfSpace.md),
               _SpeedRow(args: args),
               Row(
                 children: [
                   Expanded(
-                    child: FilledButton.tonalIcon(
+                    child: FilledButton.icon(
                       onPressed: () => showStepsSheet(context, args),
                       icon: const Icon(Icons.format_list_bulleted_rounded),
                       label: const Text(AppStrings.steps, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -88,11 +88,26 @@ class _Remaining extends ConsumerWidget {
     final meters = ref.watch(
       navigationControllerProvider(args).select((s) => s.progress?.remaining.round() ?? 0),
     ).toDouble();
-    return Text(
-      AppStrings.distanceAndEta(GeoUtils.formatDistance(meters), GeoUtils.formatEta(meters)),
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontFeatures: _tabular),
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: WfSpace.md, vertical: 6),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(WfRadius.sm),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(Icons.directions_walk_rounded, size: WfSize.iconSm, color: scheme.onPrimaryContainer),
+        const SizedBox(width: WfSpace.xs),
+        Flexible(
+          child: Text(
+            AppStrings.distanceAndEta(GeoUtils.formatDistance(meters), GeoUtils.formatEta(meters)),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: scheme.onPrimaryContainer, fontFeatures: _tabular),
+          ),
+        ),
+      ]),
     );
   }
 }
@@ -111,7 +126,11 @@ class _Destination extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(loc.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodyLarge),
+        Text(loc.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+        const SizedBox(height: 2),
         if (loc.placeLine.isNotEmpty)
           Text(loc.placeLine, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodyMedium),
       ],

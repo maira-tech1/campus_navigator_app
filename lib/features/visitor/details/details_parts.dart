@@ -152,9 +152,9 @@ class DetailsMiniMap extends StatelessWidget {
       label: AppStrings.mapOf(location.name),
       child: Container(
         height: 180,
-        foregroundDecoration: BoxDecoration(
+        decoration: BoxDecoration(
           borderRadius: radius,
-          border: Border.all(color: Theme.of(context).colorScheme.outline),
+          boxShadow: const [BoxShadow(color: Color(0x2E1C2420), blurRadius: 12, offset: Offset(0, 4))],
         ),
         child: ClipRRect(
           borderRadius: radius,
@@ -217,7 +217,7 @@ class DetailsRouteCard extends ConsumerWidget {
     final meters = GeoUtils.polylineLength(points);
     return _StatusCard(
       icon: Icons.route_rounded,
-      iconColor: WfColors.start,
+      iconColor: WfColors.destination,
       title: AppStrings.walkingRouteFrom(route.startName),
       subtitle: AppStrings.distanceAndEta(
         GeoUtils.formatDistance(meters),

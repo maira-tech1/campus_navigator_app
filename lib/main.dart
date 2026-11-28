@@ -1,5 +1,4 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_database/firebase_database.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,12 +9,15 @@ import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Android's google-services plugin may already have created [DEFAULT].
-  if (Firebase.apps.isEmpty) {
+  // Android's google-services plugin already creates native [DEFAULT]; the
+  // Dart side doesn't see it in Firebase.apps, so init throws duplicate-app.
+  try {
     await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform);
+  } on FirebaseException catch (e) {
+    if (e.code != 'duplicate-app') rethrow;
   }
-  final db = FirebaseDatabase.instance;
+  final db = DefaultFirebaseOptions.database;
   db.setPersistenceEnabled(true); // offline cache, before first use
   for (final p in ['sections', 'locations', 'routes']) {
     db.ref(p).keepSynced(true); // NOT the root: visitors cannot read /visits

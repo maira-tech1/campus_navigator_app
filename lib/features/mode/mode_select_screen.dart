@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/config/app_config.dart';
 import '../../core/config/app_strings.dart';
 import '../../core/design/tokens.dart';
+import '../../core/widgets/campus_logo.dart';
 import 'app_prefs.dart';
 
 // Intro timeline (contract 9.7), in ms: route 0-900, text 900-1180,
@@ -96,12 +97,12 @@ class _ModeSelectScreenState extends ConsumerState<ModeSelectScreen>
                     Row(
                       children: [
                         Container(
-                          width: 40,
-                          height: 40,
+                          width: 44,
+                          height: 44,
                           decoration: BoxDecoration(
-                              color: scheme.primary, shape: BoxShape.circle),
-                          child: Icon(Icons.near_me_rounded,
-                              color: scheme.onPrimary, size: WfSize.icon),
+                              color: scheme.primary,
+                              borderRadius: BorderRadius.circular(WfRadius.md)),
+                          child: const CampusLogo(size: 44),
                         ),
                         const SizedBox(width: WfSpace.md),
                         Expanded(
@@ -118,6 +119,16 @@ class _ModeSelectScreenState extends ConsumerState<ModeSelectScreen>
                     Text(AppConfig.campusName,
                         style: text.bodyMedium
                             ?.copyWith(color: scheme.onSurfaceVariant)),
+                    const SizedBox(height: WfSpace.lg),
+                    const Wrap(
+                      spacing: WfSpace.sm,
+                      runSpacing: WfSpace.sm,
+                      children: [
+                        _Feature(Icons.search_rounded, AppStrings.featureSearch),
+                        _Feature(Icons.directions_walk_rounded, AppStrings.featureRoutes),
+                        _Feature(Icons.cloud_off_rounded, AppStrings.featureOffline),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -152,6 +163,31 @@ class _ModeSelectScreenState extends ConsumerState<ModeSelectScreen>
           ),
         ),
       ),
+    );
+  }
+}
+
+/// One purpose point on the welcome screen: icon + short label in a pill.
+class _Feature extends StatelessWidget {
+  const _Feature(this.icon, this.label);
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: WfSpace.md, vertical: WfSpace.sm),
+      decoration: BoxDecoration(
+          color: scheme.primaryContainer,
+          borderRadius: BorderRadius.circular(WfRadius.pill)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: WfSize.iconSm, color: scheme.onPrimaryContainer),
+        const SizedBox(width: WfSpace.xs + 2),
+        Text(label,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: 13, color: scheme.onPrimaryContainer)),
+      ]),
     );
   }
 }

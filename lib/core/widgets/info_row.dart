@@ -32,10 +32,10 @@ class InfoRow extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: scheme.surfaceContainerHighest,
+                  color: scheme.primaryContainer,
                   borderRadius: BorderRadius.circular(WfRadius.md),
                 ),
-                child: Icon(icon, size: 20, color: scheme.onSurfaceVariant),
+                child: Icon(icon, size: 20, color: scheme.onPrimaryContainer),
               ),
               const SizedBox(width: WfSpace.md),
               Expanded(

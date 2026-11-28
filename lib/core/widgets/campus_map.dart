@@ -48,8 +48,8 @@ class CampusMap extends StatelessWidget {
       ),
       children: [
         TileLayer(
-          urlTemplate: isDark ? AppConfig.tilesDark : AppConfig.tilesLight,
-          subdomains: AppConfig.tileSubdomains,
+          urlTemplate: AppConfig.tilesUrl,
+          tileBuilder: isDark ? darkModeTileBuilder : null,
           userAgentPackageName: AppConfig.packageId,
           retinaMode: RetinaMode.isHighDensity(context),
           maxZoom: AppConfig.maxZoom,
@@ -59,7 +59,6 @@ class CampusMap extends StatelessWidget {
           showFlutterMapAttribution: false,
           attributions: [
             TextSourceAttribution('OpenStreetMap contributors'),
-            TextSourceAttribution('CARTO'),
           ],
         ),
       ],

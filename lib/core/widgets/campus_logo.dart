@@ -21,7 +21,7 @@ class CampusLogo extends StatelessWidget {
 class _LogoPainter extends CustomPainter {
   _LogoPainter(this.pin, this.cap);
   final double pin, cap;
-  static const _blue = Color(0xFF1D4ED8);
+  static const _blue = Color(0xFF2F5A45); // WfColors.primary
 
   @override
   void paint(Canvas canvas, Size size) {

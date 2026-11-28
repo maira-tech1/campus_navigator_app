@@ -76,6 +76,9 @@ abstract final class AppStrings {
   static String startingFrom(String name) => 'Starting from $name.';
 
   // Welcome / mode select
+  static const featureSearch = 'Search any place';
+  static const featureRoutes = 'Walking routes';
+  static const featureOffline = 'Works offline';
   static const welcomeTitle = 'Find any room, office or lab on campus';
   static const modeQuestion = 'How are you using CampusWay today?';
   static const iAmVisitor = "I'm a visitor";
