@@ -1,14 +1,14 @@
-import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/campus_location.dart';
 import '../models/campus_route.dart';
 import '../models/section.dart';
 import '../models/visit.dart';
+import 'campus_database.dart';
 import 'campus_repository.dart';
 
 final campusRepositoryProvider = Provider<CampusRepository>(
-  (ref) => CampusRepository(FirebaseDatabase.instance),
+  (ref) => CampusRepository(campusDatabase()),
 );
 
 final sectionsProvider = StreamProvider<List<Section>>(

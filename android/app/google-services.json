@@ -2,6 +2,7 @@
   "project_info": {
     "project_number": "340291749223",
     "project_id": "nav-app-03",
+    "firebase_url": "https://nav-app-03-default-rtdb.asia-southeast1.firebasedatabase.app",
     "storage_bucket": "nav-app-03.firebasestorage.app"
   },
   "client": [
