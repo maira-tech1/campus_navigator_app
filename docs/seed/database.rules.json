@@ -1,0 +1,45 @@
+{
+  "rules": {
+    ".write": "auth != null && auth.token.email === 'admin@campusnav.app'",
+    "sections": {
+      ".read": true,
+      ".indexOn": ["order"],
+      "$id": {
+        ".validate": "newData.hasChildren(['name', 'iconKey'])",
+        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" }
+      }
+    },
+    "locations": {
+      ".read": true,
+      ".indexOn": ["sectionId"],
+      "$id": {
+        ".validate": "newData.hasChildren(['sectionId', 'name', 'building', 'lat', 'lng'])",
+        "lat": { ".validate": "newData.isNumber()" },
+        "lng": { ".validate": "newData.isNumber()" }
+      }
+    },
+    "routes": {
+      ".read": true,
+      "$locationId": {
+        ".validate": "newData.hasChildren(['startName', 'waypoints'])"
+      }
+    },
+    "visits": {
+      ".read": "auth != null && auth.token.email === 'admin@campusnav.app'",
+      ".indexOn": ["at"],
+      "$visitId": {
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['name', 'at'])",
+        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+        "at": { ".validate": "newData.isNumber() && newData.val() <= now" },
+        "navigations": {
+          "$navId": {
+            ".write": "!data.exists()",
+            ".validate": "newData.hasChildren(['locationId', 'locationName', 'at'])"
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
