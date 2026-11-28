@@ -1,4 +1,4 @@
-# Campus Navigator: Shared Contract (both members, both AI tools)
+﻿# Campus Navigator: Shared Contract (both members, both AI tools)
 
 Both AI tools must read this file before writing code. It is the single source of truth for
 architecture, data, design and wording. Nobody changes it after the 25-minute checkpoint without
@@ -66,32 +66,32 @@ Storage, Google Maps, any AR or camera package.
 
 ```
 lib/
-├── main.dart                         # Firebase init, ProviderScope, App      (Member B)
-├── app.dart                          # MaterialApp.router + themes            (Member B)
-├── firebase_options.dart             # flutterfire                            (Member A)
-├── router/
-│   ├── app_router.dart               # combines route lists + redirect        (Member B, frozen)
-│   ├── admin_routes.dart             # List<RouteBase> under /admin           (Member A)
-│   └── visitor_routes.dart           # List<RouteBase> under /visitor         (Member B)
-├── core/
-│   ├── core.dart                     # barrel export
-│   ├── config/app_config.dart        # campus centre, tiles, Cloudinary, admin email
-│   ├── config/app_strings.dart       # ALL shared UI wording
-│   ├── models/                       # section.dart, campus_location.dart, campus_route.dart, waypoint.dart, visit.dart
-│   ├── data/campus_repository.dart
-│   ├── data/core_providers.dart
-│   ├── data/auth_providers.dart
-│   ├── data/seed_data.dart
-│   ├── design/tokens.dart
-│   ├── design/app_theme.dart
-│   ├── design/section_style.dart
-│   ├── geo/geo_utils.dart
-│   ├── media/cloudinary_url.dart
-│   └── widgets/
-└── features/
-    ├── mode/                         # mode_select_screen, mode_switch_button, visitor_session, visitor_name_screen (Member B)
-    ├── admin/                        # Member A
-    └── visitor/                      # Member B
+â”œâ”€â”€ main.dart                         # Firebase init, ProviderScope, App      (Member B)
+â”œâ”€â”€ app.dart                          # MaterialApp.router + themes            (Member B)
+â”œâ”€â”€ firebase_options.dart             # flutterfire                            (Member A)
+â”œâ”€â”€ router/
+â”‚   â”œâ”€â”€ app_router.dart               # combines route lists + redirect        (Member B, frozen)
+â”‚   â”œâ”€â”€ admin_routes.dart             # List<RouteBase> under /admin           (Member A)
+â”‚   â””â”€â”€ visitor_routes.dart           # List<RouteBase> under /visitor         (Member B)
+â”œâ”€â”€ core/
+â”‚   â”œâ”€â”€ core.dart                     # barrel export
+â”‚   â”œâ”€â”€ config/app_config.dart        # campus centre, tiles, Cloudinary, admin email
+â”‚   â”œâ”€â”€ config/app_strings.dart       # ALL shared UI wording
+â”‚   â”œâ”€â”€ models/                       # section.dart, campus_location.dart, campus_route.dart, waypoint.dart, visit.dart
+â”‚   â”œâ”€â”€ data/campus_repository.dart
+â”‚   â”œâ”€â”€ data/core_providers.dart
+â”‚   â”œâ”€â”€ data/auth_providers.dart
+â”‚   â”œâ”€â”€ data/seed_data.dart
+â”‚   â”œâ”€â”€ design/tokens.dart
+â”‚   â”œâ”€â”€ design/app_theme.dart
+â”‚   â”œâ”€â”€ design/section_style.dart
+â”‚   â”œâ”€â”€ geo/geo_utils.dart
+â”‚   â”œâ”€â”€ media/cloudinary_url.dart
+â”‚   â””â”€â”€ widgets/
+â””â”€â”€ features/
+    â”œâ”€â”€ mode/                         # mode_select_screen, mode_switch_button, visitor_session, visitor_name_screen (Member B)
+    â”œâ”€â”€ admin/                        # Member A
+    â””â”€â”€ visitor/                      # Member B
 test/core/                            # geo + direction tests
 ```
 
@@ -127,7 +127,7 @@ test/core/                            # geo + direction tests
 
 - Realtime Database created in asia-southeast1; paste rules from section 7.
 - Auth: Email/Password enabled, one admin user.
-- Cloudinary preset `campusnav_unsigned`, Unsigned, folder `campus-navigator`, formats `jpg,png,webp`,
+- Cloudinary cloud `drmq6kiqn`, preset `nav_app`, Unsigned, folder `campus-navigator`, formats `jpg,png,webp`,
   incoming transformation `c_limit,w_1600,q_auto`. Never put the API secret in the app.
 - Main manifest has INTERNET + FINE + COARSE location. `minSdk >= 23`. Label "Campus Navigator".
 
@@ -158,7 +158,7 @@ lists may arrive as `List` or as `Map` with "0","1" keys).
 | Class | Fields |
 |---|---|
 | `Section` | `id, name, iconKey, order, createdAt` |
-| `CampusLocation` | `id, sectionId, name, building, floor?, room?, personName?, description?, lat, lng, imageUrl?, updatedAt` + `LatLng get point`, `String get placeLine` (building · floor · room, skipping empty) |
+| `CampusLocation` | `id, sectionId, name, building, floor?, room?, personName?, description?, lat, lng, imageUrl?, updatedAt` + `LatLng get point`, `String get placeLine` (building Â· floor Â· room, skipping empty) |
 | `Waypoint` | `lat, lng, note?` + `LatLng get point` |
 | `CampusRoute` | `locationId, startName, source, waypoints, updatedAt` + `LatLng get start` |
 | `Visit` | `id, name, at (DateTime), navigations (List<VisitNavigation>)` |
@@ -228,8 +228,8 @@ class AppConfig {
   static const arrivalMeters = 12.0;
   static const walkingSpeedMps = 1.35;
   static const adminEmail = 'admin@campusnav.app';
-  static const cloudinaryCloudName = 'YOUR_CLOUD_NAME';
-  static const cloudinaryUploadPreset = 'campusnav_unsigned';
+  static const cloudinaryCloudName = 'drmq6kiqn';
+  static const cloudinaryUploadPreset = 'nav_app';
   static const tilesLight = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
   static const tilesDark  = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
   static const tileSubdomains = ['a', 'b', 'c', 'd'];
@@ -306,13 +306,13 @@ Start point for every route: Main Gate at (0, -180).
 
 | Section (iconKey) | Location | Building / Floor / Room | Person | Offset (E, N) | Waypoints after Main Gate |
 |---|---|---|---|---|---|
-| Lecture Rooms (lecture) | Room A-101 | Academic Block A / Ground / A-101 | | (-60, 40) | (0,-60) · (-60,-60) note "Turn left at the fountain" · dest |
-| Lecture Rooms | Room B-204 | Academic Block B / 2nd / B-204 | | (70, 60) | (0,-60) · (70,-60) · dest note "Take the main stairs to the 2nd floor" |
-| Examination Halls (exam) | Main Examination Hall | Admin Block / Ground / | | (-120, -40) | (0,-60) · (-120,-60) · dest |
+| Lecture Rooms (lecture) | Room A-101 | Academic Block A / Ground / A-101 | | (-60, 40) | (0,-60) Â· (-60,-60) note "Turn left at the fountain" Â· dest |
+| Lecture Rooms | Room B-204 | Academic Block B / 2nd / B-204 | | (70, 60) | (0,-60) Â· (70,-60) Â· dest note "Take the main stairs to the 2nd floor" |
+| Examination Halls (exam) | Main Examination Hall | Admin Block / Ground / | | (-120, -40) | (0,-60) Â· (-120,-60) Â· dest |
 | Examination Halls | Exam Hall 2 | Academic Block C / 1st / C-110 | | (120, 140) | none |
-| Teachers' Offices (office) | HoD Computer Science Office | Academic Block B / 1st / B-115 | Head of Department (CS) | (80, 70) | (0,-60) · (80,-60) · dest note "Office is at the end of the 1st floor corridor" |
+| Teachers' Offices (office) | HoD Computer Science Office | Academic Block B / 1st / B-115 | Head of Department (CS) | (80, 70) | (0,-60) Â· (80,-60) Â· dest note "Office is at the end of the 1st floor corridor" |
 | Teachers' Offices | Faculty Office A-112 | Academic Block A / 1st / A-112 | Dr. Ahmed Raza | (-50, 55) | none |
-| Labs (lab) | Computer Lab 3 | Academic Block C / Ground / C-003 | | (110, 120) | (0,-60) · (110,-60) · dest note "Lab entrance is at the back of Block C" |
+| Labs (lab) | Computer Lab 3 | Academic Block C / Ground / C-003 | | (110, 120) | (0,-60) Â· (110,-60) Â· dest note "Lab entrance is at the back of Block C" |
 | Labs | Electronics Lab | Academic Block A / Ground / A-010 | | (-80, 20) | none |
 
 Each location gets one short practical description sentence.

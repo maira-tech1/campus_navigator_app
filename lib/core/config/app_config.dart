@@ -9,8 +9,8 @@ abstract final class AppConfig {
   static const arrivalMeters = 12.0;
   static const walkingSpeedMps = 1.35;
   static const adminEmail = 'admin@campusnav.app';
-  static const cloudinaryCloudName = 'YOUR_CLOUD_NAME';
-  static const cloudinaryUploadPreset = 'campusnav_unsigned';
+  static const cloudinaryCloudName = 'drmq6kiqn';
+  static const cloudinaryUploadPreset = 'nav_app';
   static const tilesLight =
       'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
   static const tilesDark =
