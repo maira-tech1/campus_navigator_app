@@ -59,6 +59,8 @@ abstract final class AppStrings {
   static const tryAgain = 'Try again';
   static const discard = 'Discard';
   static const discardChangesTitle = 'Discard changes?';
+  static const savedOffline = 'Saved. Will sync when online.';
+  static const locationRemoved = 'This location was removed';
 
   // Search
   static const searchHint = 'Search rooms, teachers, labs';
