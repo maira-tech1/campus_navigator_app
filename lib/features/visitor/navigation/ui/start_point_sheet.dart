@@ -32,8 +32,10 @@ class _StartPointSheet extends ConsumerStatefulWidget {
 }
 
 class _StartPointSheetState extends ConsumerState<_StartPointSheet> {
-  StartMode _mode = StartMode.route;
-  bool _simulate = true;
+  // Real GPS by default; the controller falls back to the route start and
+  // simulation when permission is off or the user is off campus.
+  StartMode _mode = StartMode.gps;
+  bool _simulate = false;
 
   @override
   Widget build(BuildContext context) {

@@ -1,3 +1,4 @@
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../config/app_strings.dart';
@@ -58,7 +59,7 @@ class _SplashOverlayState extends State<SplashOverlay>
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFF1D4ED8), Color(0xFF3B82F6)],
+                    colors: [Color(0xFF2F5A45), Color(0xFF3F7559)],
                   ),
                 ),
                 child: Center(
@@ -78,8 +79,8 @@ class _SplashOverlayState extends State<SplashOverlay>
                         opacity: name.value,
                         child: Transform.translate(
                           offset: Offset(0, 16 * (1 - name.value)),
-                          child: const Text(AppStrings.appName,
-                              style: TextStyle(
+                          child: Text(AppStrings.appName,
+                              style: GoogleFonts.montserrat(
                                   color: Colors.white,
                                   fontSize: 34,
                                   fontWeight: FontWeight.w800,
@@ -90,8 +91,8 @@ class _SplashOverlayState extends State<SplashOverlay>
                       const SizedBox(height: 6),
                       Opacity(
                         opacity: tag.value,
-                        child: const Text(AppStrings.tagline,
-                            style: TextStyle(
+                        child: Text(AppStrings.tagline,
+                            style: GoogleFonts.montserrat(
                                 color: Color(0xCCFFFFFF),
                                 fontSize: 15,
                                 decoration: TextDecoration.none)),

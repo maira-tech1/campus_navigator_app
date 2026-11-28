@@ -14,12 +14,12 @@ final _softShadow = [
   ),
 ];
 
-/// Destination: 40 dp amber circle, ink flag, white 2 dp ring, soft shadow.
-/// Amber is reserved for the destination only.
+/// Destination: 44 dp terracotta circle, white place icon, white 3 dp ring.
+/// Terracotta is reserved for the destination and its route.
 class DestinationPin extends StatelessWidget {
   const DestinationPin({super.key});
 
-  static const double size = 40;
+  static const double size = 44;
 
   @override
   Widget build(BuildContext context) {
@@ -29,15 +29,15 @@ class DestinationPin extends StatelessWidget {
       decoration: BoxDecoration(
         color: WfColors.destination,
         shape: BoxShape.circle,
-        border: Border.all(color: Colors.white, width: 2),
+        border: Border.all(color: Colors.white, width: 3),
         boxShadow: _softShadow,
       ),
-      child: const Icon(Icons.flag_rounded, size: 22, color: WfColors.ink),
+      child: const Icon(Icons.place_rounded, size: 22, color: Colors.white),
     );
   }
 }
 
-/// Route start: 20 dp green dot with a 3 dp white ring.
+/// Route start: 20 dp forest-green dot with a 3 dp white ring.
 class StartPin extends StatelessWidget {
   const StartPin({super.key});
 
@@ -49,7 +49,7 @@ class StartPin extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: WfColors.start,
+        color: WfColors.primary,
         shape: BoxShape.circle,
         border: Border.all(color: Colors.white, width: 3),
         boxShadow: _softShadow,
@@ -58,7 +58,7 @@ class StartPin extends StatelessWidget {
   }
 }
 
-/// User position: 18 dp primary dot, white ring, 44 dp 15 % halo and an
+/// User position: 18 dp blue dot, white ring, 44 dp 15 % halo and an
 /// optional heading wedge ([heading] in degrees clockwise from north).
 class UserDot extends StatelessWidget {
   const UserDot(this.heading, {super.key});
@@ -69,7 +69,7 @@ class UserDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
+    const primary = WfColors.start; // "you are here" blue
     return SizedBox(
       width: size,
       height: size,

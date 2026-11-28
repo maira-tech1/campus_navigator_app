@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'tokens.dart';
 
-/// "Wayfinder" Material 3 themes (contract 9.3 + 9.4).
+/// CampusWay Material 3 themes (contract 9.3 + 9.4).
 abstract final class AppTheme {
   static ThemeData light() => _build(
         const ColorScheme(
@@ -83,7 +83,7 @@ abstract final class AppTheme {
       );
 
   static TextTheme _textTheme(Color ink, Color inkMuted) {
-    final base = GoogleFonts.interTextTheme().apply(bodyColor: ink, displayColor: ink);
+    final base = GoogleFonts.montserratTextTheme().apply(bodyColor: ink, displayColor: ink);
     TextStyle s(
       TextStyle? b,
       double size,
@@ -124,6 +124,7 @@ abstract final class AppTheme {
     final text = _textTheme(ink, inkMuted);
     final radiusMd = BorderRadius.circular(WfRadius.md);
     final shapeMd = RoundedRectangleBorder(borderRadius: radiusMd);
+    final shapeButton = RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
     const buttonMinSize = Size(64, 52);
     const buttonPadding = EdgeInsets.symmetric(horizontal: WfSpace.xl);
 
@@ -159,19 +160,21 @@ abstract final class AppTheme {
       cardTheme: CardThemeData(
         color: scheme.surface,
         surfaceTintColor: Colors.transparent,
-        elevation: 0,
+        // Light: borderless white card on sage with a soft shadow. Dark: hairline.
+        elevation: isDark ? 0 : 2,
+        shadowColor: const Color(0x2E1C2420),
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(WfRadius.lg),
-          side: BorderSide(color: scheme.outline),
+          borderRadius: BorderRadius.circular(WfRadius.xl),
+          side: isDark ? BorderSide(color: scheme.outline) : BorderSide.none,
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: buttonMinSize,
           padding: buttonPadding,
-          shape: shapeMd,
+          shape: shapeButton,
           textStyle: text.labelLarge,
         ),
       ),
@@ -179,7 +182,7 @@ abstract final class AppTheme {
         style: OutlinedButton.styleFrom(
           minimumSize: buttonMinSize,
           padding: buttonPadding,
-          shape: shapeMd,
+          shape: shapeButton,
           textStyle: text.labelLarge,
           foregroundColor: scheme.primary,
           side: BorderSide(color: scheme.outline),
@@ -214,11 +217,13 @@ abstract final class AppTheme {
       ),
       chipTheme: ChipThemeData(
         shape: const StadiumBorder(),
-        side: BorderSide(color: scheme.outline),
+        side: BorderSide.none,
         backgroundColor: scheme.surface,
-        selectedColor: scheme.primaryContainer,
-        checkmarkColor: scheme.onPrimaryContainer,
-        labelStyle: text.labelLarge?.copyWith(fontSize: 14),
+        selectedColor: scheme.primary,
+        showCheckmark: false,
+        labelStyle: text.labelLarge?.copyWith(fontSize: 14, fontWeight: FontWeight.w500),
+        secondaryLabelStyle:
+            text.labelLarge?.copyWith(fontSize: 14, color: scheme.onPrimary),
         padding: const EdgeInsets.symmetric(horizontal: WfSpace.sm),
       ),
       snackBarTheme: SnackBarThemeData(

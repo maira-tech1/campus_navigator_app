@@ -40,12 +40,12 @@ class StepCard extends ConsumerWidget {
       container: true,
       liveRegion: true,
       child: Material(
-        color: scheme.surface,
-        elevation: 4,
-        shadowColor: scheme.shadow.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(WfRadius.lg),
+        color: scheme.primary,
+        elevation: 6,
+        shadowColor: scheme.shadow.withValues(alpha: 0.35),
+        borderRadius: BorderRadius.circular(WfRadius.xl),
         child: Padding(
-          padding: const EdgeInsets.all(WfSpace.md),
+          padding: const EdgeInsets.all(WfSpace.lg),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -104,8 +104,10 @@ class _StepContent extends StatelessWidget {
         Container(
           width: WfSize.touch,
           height: WfSize.touch,
-          decoration: BoxDecoration(color: scheme.primaryContainer, shape: BoxShape.circle),
-          child: Icon(stepIcon(step), color: scheme.onPrimaryContainer, size: WfSize.icon),
+          decoration: BoxDecoration(
+              color: scheme.onPrimary.withValues(alpha: 0.16),
+              borderRadius: BorderRadius.circular(WfRadius.md)),
+          child: Icon(stepIcon(step), color: scheme.onPrimary, size: 28),
         ),
         const SizedBox(width: WfSpace.md),
         Expanded(
@@ -117,14 +119,16 @@ class _StepContent extends StatelessWidget {
                 step.instruction,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleMedium,
+                style: theme.textTheme.titleMedium?.copyWith(
+                    color: scheme.onPrimary, fontWeight: FontWeight.w700),
               ),
               if (detail != null)
                 Text(
                   detail,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodyMedium,
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: scheme.onPrimary.withValues(alpha: 0.8)),
                 ),
             ],
           ),
@@ -154,7 +158,7 @@ class _StepDistance extends ConsumerWidget {
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: theme.textTheme.labelLarge?.copyWith(
-        color: theme.colorScheme.primary,
+        color: theme.colorScheme.onPrimary.withValues(alpha: 0.85),
         fontFeatures: _tabular,
       ),
     );
@@ -167,7 +171,7 @@ class _DirectNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final muted = theme.colorScheme.onSurfaceVariant;
+    final muted = theme.colorScheme.onPrimary.withValues(alpha: 0.8);
     return Padding(
       padding: const EdgeInsets.only(top: WfSpace.sm),
       child: Row(

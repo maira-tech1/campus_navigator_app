@@ -16,11 +16,9 @@ abstract final class AppConfig {
   static const adminEmail = 'admin@campusnav.app';
   static const cloudinaryCloudName = 'drmq6kiqn';
   static const cloudinaryUploadPreset = 'nav_app';
-  static const tilesLight =
-      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-  static const tilesDark =
-      'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-  static const tileSubdomains = ['a', 'b', 'c', 'd'];
+  // CARTO basemaps now return "API key required"; OSM standard tiles need none.
+  // Dark mode inverts these in CampusMap (darkModeTileBuilder).
+  static const tilesUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
   static const defaultStartName = 'Main Gate';
   static const packageId = 'com.example.test_app';
 }
