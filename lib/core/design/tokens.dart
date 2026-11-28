@@ -25,6 +25,11 @@ abstract final class WfColors {
   static const outlineDark = Color(0xFF273449);
   static const primaryDark = Color(0xFF7AA2FF);
   static const primaryContainerDark = Color(0xFF1B2E5C);
+  static const warningDark = Color(0xFFFB923C); // warning text on dark surfaces (7.7:1)
+
+  /// Warning colour for text and icons on the current surface.
+  static Color warningOn(BuildContext c) =>
+      Theme.of(c).brightness == Brightness.dark ? warningDark : warning;
 }
 
 abstract final class WfSpace {

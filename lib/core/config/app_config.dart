@@ -2,7 +2,12 @@ import 'package:latlong2/latlong.dart';
 
 /// App-wide constants shared by Admin and Visitor modes.
 abstract final class AppConfig {
-  static const campusCenter = LatLng(33.7714, 72.7518); // TODO(team): real campus centre
+  // Centre of the OSM campus outline (way 235671345, G.T. Road, Wah Cantt).
+  // Campus is ~300 m E-W x ~575 m N-S; seed offsets stay inside it.
+  static const campusCenter = LatLng(33.74444, 72.78659);
+  /// South end of the main service road (OSM). Same point as the seed's
+  /// Main Gate; use it as the default start when a location has no route.
+  static const mainGate = LatLng(33.74202, 72.78654);
   static const campusName = 'COMSATS University Islamabad, Wah Campus';
   static const defaultZoom = 17.5, minZoom = 14.0, maxZoom = 19.0;
   static const offCampusMeters = 2000.0;
