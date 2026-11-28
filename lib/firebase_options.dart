@@ -57,6 +57,7 @@ class DefaultFirebaseOptions {
     appId: '1:340291749223:android:af598f1d08232154d61bc2',
     messagingSenderId: '340291749223',
     projectId: 'nav-app-03',
+    databaseURL: 'https://nav-app-03-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'nav-app-03.firebasestorage.app',
   );
 }
