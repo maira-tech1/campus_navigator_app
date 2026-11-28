@@ -1,0 +1,61 @@
+﻿import 'package:material_ui/material_ui.dart';
+
+abstract final class WfColors {
+  // Light
+  static const ink = Color(0xFF0F172A);
+  static const inkMuted = Color(0xFF475569);
+  static const background = Color(0xFFF6F7F9);
+  static const surface = Color(0xFFFFFFFF);
+  static const surfaceMuted = Color(0xFFEEF1F5);
+  static const outline = Color(0xFFDDE2EA);
+  static const primary = Color(0xFF1D4ED8);
+  static const primaryContainer = Color(0xFFDBE6FF);
+  static const onPrimaryContainer = Color(0xFF0B2A7A);
+  static const destination = Color(0xFFF59E0B); // ONLY destination pin and arrival accents
+  static const start = Color(0xFF059669);
+  static const success = Color(0xFF047857);
+  static const warning = Color(0xFFB45309);
+  static const danger = Color(0xFFDC2626);
+  // Dark
+  static const inkDark = Color(0xFFE6EAF2);
+  static const inkMutedDark = Color(0xFF9AA6B8);
+  static const backgroundDark = Color(0xFF0B1220);
+  static const surfaceDark = Color(0xFF111A2B);
+  static const surfaceMutedDark = Color(0xFF1A2538);
+  static const outlineDark = Color(0xFF273449);
+  static const primaryDark = Color(0xFF7AA2FF);
+  static const primaryContainerDark = Color(0xFF1B2E5C);
+}
+
+abstract final class WfSpace {
+  static const xs = 4.0, sm = 8.0, md = 12.0, lg = 16.0, xl = 24.0, xxl = 32.0, xxxl = 40.0;
+  static const gutter = 16.0;
+}
+
+abstract final class WfRadius {
+  static const sm = 8.0, md = 12.0, lg = 16.0, xl = 24.0, pill = 999.0;
+}
+
+abstract final class WfSize {
+  static const touch = 48.0;
+  static const iconSm = 16.0, icon = 24.0, iconTile = 44.0, thumb = 48.0;
+}
+
+abstract final class WfMotion {
+  static const press = Duration(milliseconds: 120);
+  static const base = Duration(milliseconds: 200);
+  static const enter = Duration(milliseconds: 280);
+  static const exit = Duration(milliseconds: 160);
+  static const enterCurve = Curves.easeOutCubic;
+  static const exitCurve = Curves.easeInCubic;
+
+  /// Returns Duration.zero when the OS asks for reduced motion.
+  static Duration of(BuildContext c, Duration d) =>
+      MediaQuery.disableAnimationsOf(c) ? Duration.zero : d;
+}
+
+/// Section colour coding (signage). Same everywhere: grid, list, badges, markers.
+class SectionTint {
+  const SectionTint(this.bg, this.fg, this.bgDark, this.fgDark);
+  final Color bg, fg, bgDark, fgDark;
+}

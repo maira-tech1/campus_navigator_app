@@ -1,0 +1,31 @@
+/// Shared layer for Admin and Visitor modes. Import this one file.
+library;
+
+export 'config/app_config.dart';
+export 'config/app_strings.dart';
+export 'data/auth_providers.dart';
+export 'data/campus_repository.dart';
+export 'data/core_providers.dart';
+export 'design/app_theme.dart';
+export 'design/section_style.dart';
+export 'design/tokens.dart';
+export 'geo/geo_utils.dart';
+export 'media/cloudinary_url.dart';
+export 'models/campus_location.dart';
+export 'models/campus_route.dart';
+export 'models/section.dart';
+export 'models/visit.dart';
+export 'models/waypoint.dart';
+export 'widgets/admin_pill.dart';
+export 'widgets/campus_map.dart';
+export 'widgets/confirm_dialog.dart';
+export 'widgets/empty_state.dart';
+export 'widgets/error_view.dart';
+export 'widgets/info_row.dart';
+export 'widgets/location_tile.dart';
+export 'widgets/map_markers.dart';
+export 'widgets/offline_banner.dart';
+export 'widgets/route_polyline.dart';
+export 'widgets/section_badge.dart';
+export 'widgets/section_card.dart';
+export 'widgets/skeleton.dart';
