@@ -1,0 +1,252 @@
+{
+  "sections": {
+    "seed01": {
+      "name": "Lecture Rooms",
+      "iconKey": "lecture",
+      "order": 1795854052109,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    },
+    "seed04": {
+      "name": "Examination Halls",
+      "iconKey": "exam",
+      "order": 1795854052110,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    },
+    "seed07": {
+      "name": "Teachers' Offices",
+      "iconKey": "office",
+      "order": 1795854052111,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    },
+    "seed10": {
+      "name": "Labs",
+      "iconKey": "lab",
+      "order": 1795854052112,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    }
+  },
+  "locations": {
+    "seed02": {
+      "sectionId": "seed01",
+      "name": "Room A-101",
+      "building": "Academic Block A",
+      "floor": "Ground",
+      "room": "A-101",
+      "description": "Large lecture room on the ground floor, just past the fountain.",
+      "lat": 33.77175932447,
+      "lng": 72.75115160433955,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    },
+    "seed03": {
+      "sectionId": "seed01",
+      "name": "Room B-204",
+      "building": "Academic Block B",
+      "floor": "2nd",
+      "room": "B-204",
+      "description": "Lecture room on the 2nd floor, third door on the right from the stairs.",
+      "lat": 33.771938986704996,
+      "lng": 72.75255646160386,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    },
+    "seed05": {
+      "sectionId": "seed04",
+      "name": "Main Examination Hall",
+      "building": "Admin Block",
+      "floor": "Ground",
+      "description": "Main hall for midterm and final exams. Seating plans are posted at the entrance.",
+      "lat": 33.77104067553,
+      "lng": 72.75050320867909,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    },
+    "seed06": {
+      "sectionId": "seed04",
+      "name": "Exam Hall 2",
+      "building": "Academic Block C",
+      "floor": "1st",
+      "room": "C-110",
+      "description": "Smaller exam hall on the 1st floor, used for quizzes and repeat papers.",
+      "lat": 33.77265763564499,
+      "lng": 72.75309679132091,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    },
+    "seed08": {
+      "sectionId": "seed07",
+      "name": "HoD Computer Science Office",
+      "building": "Academic Block B",
+      "floor": "1st",
+      "room": "B-115",
+      "personName": "Head of Department (CS)",
+      "description": "Visit during office hours for approvals, course changes and department queries.",
+      "lat": 33.772028817822495,
+      "lng": 72.75266452754727,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    },
+    "seed09": {
+      "sectionId": "seed07",
+      "name": "Faculty Office A-112",
+      "building": "Academic Block A",
+      "floor": "1st",
+      "room": "A-112",
+      "personName": "Dr. Ahmed Raza",
+      "description": "Faculty office on the 1st floor. Office hours are listed on the door.",
+      "lat": 33.77189407114624,
+      "lng": 72.75125967028296,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    },
+    "seed11": {
+      "sectionId": "seed10",
+      "name": "Computer Lab 3",
+      "building": "Academic Block C",
+      "floor": "Ground",
+      "room": "C-003",
+      "description": "Computer lab with 40 workstations, used for programming classes.",
+      "lat": 33.77247797340999,
+      "lng": 72.7529887253775,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    },
+    "seed12": {
+      "sectionId": "seed10",
+      "name": "Electronics Lab",
+      "building": "Academic Block A",
+      "floor": "Ground",
+      "room": "A-010",
+      "description": "Electronics and circuits lab. Bring your lab manual and student card.",
+      "lat": 33.771579662235,
+      "lng": 72.75093547245274,
+      "createdAt": 1795854052111,
+      "updatedAt": 1795854052111
+    }
+  },
+  "routes": {
+    "seed02": {
+      "startName": "Main Gate",
+      "source": "manual",
+      "waypoints": [
+        {
+          "lat": 33.76978303988501,
+          "lng": 72.7518
+        },
+        {
+          "lat": 33.770861013295004,
+          "lng": 72.7518
+        },
+        {
+          "lat": 33.770861013295004,
+          "lng": 72.75115160433955,
+          "note": "Turn left at the fountain"
+        },
+        {
+          "lat": 33.77175932447,
+          "lng": 72.75115160433955
+        }
+      ],
+      "updatedAt": 1795854052111
+    },
+    "seed03": {
+      "startName": "Main Gate",
+      "source": "manual",
+      "waypoints": [
+        {
+          "lat": 33.76978303988501,
+          "lng": 72.7518
+        },
+        {
+          "lat": 33.770861013295004,
+          "lng": 72.7518
+        },
+        {
+          "lat": 33.770861013295004,
+          "lng": 72.75255646160386
+        },
+        {
+          "lat": 33.771938986704996,
+          "lng": 72.75255646160386,
+          "note": "Take the main stairs to the 2nd floor"
+        }
+      ],
+      "updatedAt": 1795854052111
+    },
+    "seed05": {
+      "startName": "Main Gate",
+      "source": "manual",
+      "waypoints": [
+        {
+          "lat": 33.76978303988501,
+          "lng": 72.7518
+        },
+        {
+          "lat": 33.770861013295004,
+          "lng": 72.7518
+        },
+        {
+          "lat": 33.770861013295004,
+          "lng": 72.75050320867909
+        },
+        {
+          "lat": 33.77104067553,
+          "lng": 72.75050320867909
+        }
+      ],
+      "updatedAt": 1795854052111
+    },
+    "seed08": {
+      "startName": "Main Gate",
+      "source": "manual",
+      "waypoints": [
+        {
+          "lat": 33.76978303988501,
+          "lng": 72.7518
+        },
+        {
+          "lat": 33.770861013295004,
+          "lng": 72.7518
+        },
+        {
+          "lat": 33.770861013295004,
+          "lng": 72.75266452754727
+        },
+        {
+          "lat": 33.772028817822495,
+          "lng": 72.75266452754727,
+          "note": "Office is at the end of the 1st floor corridor"
+        }
+      ],
+      "updatedAt": 1795854052111
+    },
+    "seed11": {
+      "startName": "Main Gate",
+      "source": "manual",
+      "waypoints": [
+        {
+          "lat": 33.76978303988501,
+          "lng": 72.7518
+        },
+        {
+          "lat": 33.770861013295004,
+          "lng": 72.7518
+        },
+        {
+          "lat": 33.770861013295004,
+          "lng": 72.7529887253775
+        },
+        {
+          "lat": 33.77247797340999,
+          "lng": 72.7529887253775,
+          "note": "Lab entrance is at the back of Block C"
+        }
+      ],
+      "updatedAt": 1795854052111
+    }
+  }
+}
