@@ -15,7 +15,7 @@ const double appendDestMeters = 10;
 const double minPointGapMeters = 2;
 
 /// Default start when no route exists: Main Gate, 180 m south of the centre.
-final LatLng fallbackStart = GeoUtils.offset(AppConfig.campusCenter, 0, -180);
+const LatLng fallbackStart = AppConfig.mainGate;
 
 /// Builds the walking plan to [dest].
 ///

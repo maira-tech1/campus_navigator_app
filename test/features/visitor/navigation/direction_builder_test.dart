@@ -116,7 +116,7 @@ void main() {
       final plan = buildPlan(dest: d, mode: StartMode.route);
       expect(plan.isDirect, isTrue);
       expect(plan.path.length, 2);
-      expect(GeoUtils.distanceMeters(plan.path.first, at(0, -180)), lessThan(0.5));
+      expect(GeoUtils.distanceMeters(plan.path.first, AppConfig.mainGate), lessThan(0.5));
       expect(plan.steps.first.kind, StepKind.depart);
       expect(plan.steps.last.kind, StepKind.arrive);
     });

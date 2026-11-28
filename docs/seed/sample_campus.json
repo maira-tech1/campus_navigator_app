@@ -3,28 +3,28 @@
     "seed01": {
       "name": "Lecture Rooms",
       "iconKey": "lecture",
-      "order": 1795854052109,
+      "order": 1795854715067,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     },
     "seed04": {
       "name": "Examination Halls",
       "iconKey": "exam",
-      "order": 1795854052110,
+      "order": 1795854715068,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     },
     "seed07": {
       "name": "Teachers' Offices",
       "iconKey": "office",
-      "order": 1795854052111,
+      "order": 1795854715069,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     },
     "seed10": {
       "name": "Labs",
       "iconKey": "lab",
-      "order": 1795854052112,
+      "order": 1795854715070,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     }
@@ -36,9 +36,9 @@
       "building": "Academic Block A",
       "floor": "Ground",
       "room": "A-101",
-      "description": "Large lecture room on the ground floor, just past the fountain.",
-      "lat": 33.77175932447,
-      "lng": 72.75115160433955,
+      "description": "Large lecture room on the ground floor, facing the main lawn.",
+      "lat": 33.744592712899745,
+      "lng": 72.78596341461994,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     },
@@ -49,8 +49,8 @@
       "floor": "2nd",
       "room": "B-204",
       "description": "Lecture room on the 2nd floor, third door on the right from the stairs.",
-      "lat": 33.771938986704996,
-      "lng": 72.75255646160386,
+      "lat": 33.74539220984549,
+      "lng": 72.7872597981649,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     },
@@ -60,8 +60,8 @@
       "building": "Admin Block",
       "floor": "Ground",
       "description": "Main hall for midterm and final exams. Seating plans are posted at the entrance.",
-      "lat": 33.77104067553,
-      "lng": 72.75050320867909,
+      "lat": 33.743757283507,
+      "lng": 72.78529361645505,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     },
@@ -72,8 +72,8 @@
       "floor": "1st",
       "room": "C-110",
       "description": "Smaller exam hall on the 1st floor, used for quizzes and repeat papers.",
-      "lat": 33.77265763564499,
-      "lng": 72.75309679132091,
+      "lat": 33.744916104922744,
+      "lng": 72.78804843148808,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     },
@@ -85,8 +85,8 @@
       "room": "B-115",
       "personName": "Head of Department (CS)",
       "description": "Visit during office hours for approvals, course changes and department queries.",
-      "lat": 33.772028817822495,
-      "lng": 72.75266452754727,
+      "lat": 33.74533831117499,
+      "lng": 72.78734622373456,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     },
@@ -98,8 +98,8 @@
       "room": "A-112",
       "personName": "Dr. Ahmed Raza",
       "description": "Faculty office on the 1st floor. Office hours are listed on the door.",
-      "lat": 33.77189407114624,
-      "lng": 72.75125967028296,
+      "lat": 33.74499695292849,
+      "lng": 72.7860282337972,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     },
@@ -110,8 +110,8 @@
       "floor": "Ground",
       "room": "C-003",
       "description": "Computer lab with 40 workstations, used for programming classes.",
-      "lat": 33.77247797340999,
-      "lng": 72.7529887253775,
+      "lat": 33.74457474667624,
+      "lng": 72.7877999579753,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     },
@@ -122,8 +122,8 @@
       "floor": "Ground",
       "room": "A-010",
       "description": "Electronics and circuits lab. Bring your lab manual and student card.",
-      "lat": 33.771579662235,
-      "lng": 72.75093547245274,
+      "lat": 33.74439508444125,
+      "lng": 72.78588779224648,
       "createdAt": 1795854052111,
       "updatedAt": 1795854052111
     }
@@ -134,21 +134,33 @@
       "source": "manual",
       "waypoints": [
         {
-          "lat": 33.76978303988501,
-          "lng": 72.7518
+          "lat": 33.742014559827524,
+          "lng": 72.78653598401897
         },
         {
-          "lat": 33.770861013295004,
-          "lng": 72.7518
+          "lat": 33.74235591807402,
+          "lng": 72.7867088351583
         },
         {
-          "lat": 33.770861013295004,
-          "lng": 72.75115160433955,
-          "note": "Turn left at the fountain"
+          "lat": 33.74272422565576,
+          "lng": 72.78676285113933
         },
         {
-          "lat": 33.77175932447,
-          "lng": 72.75115160433955
+          "lat": 33.74340694214876,
+          "lng": 72.78683847351279
+        },
+        {
+          "lat": 33.743505756378006,
+          "lng": 72.78639554246826
+        },
+        {
+          "lat": 33.744404067553,
+          "lng": 72.78651437762655,
+          "note": "Turn left at the main lawn"
+        },
+        {
+          "lat": 33.744592712899745,
+          "lng": 72.78596341461994
         }
       ],
       "updatedAt": 1795854052111
@@ -158,20 +170,40 @@
       "source": "manual",
       "waypoints": [
         {
-          "lat": 33.76978303988501,
-          "lng": 72.7518
+          "lat": 33.742014559827524,
+          "lng": 72.78653598401897
         },
         {
-          "lat": 33.770861013295004,
-          "lng": 72.7518
+          "lat": 33.74235591807402,
+          "lng": 72.7867088351583
         },
         {
-          "lat": 33.770861013295004,
-          "lng": 72.75255646160386
+          "lat": 33.74272422565576,
+          "lng": 72.78676285113933
         },
         {
-          "lat": 33.771938986704996,
-          "lng": 72.75255646160386,
+          "lat": 33.74340694214876,
+          "lng": 72.78683847351279
+        },
+        {
+          "lat": 33.74432321954725,
+          "lng": 72.78696811186728
+        },
+        {
+          "lat": 33.74466457779374,
+          "lng": 72.78701132465211
+        },
+        {
+          "lat": 33.74481729069349,
+          "lng": 72.7865791968038
+        },
+        {
+          "lat": 33.745616787639236,
+          "lng": 72.78668722876587
+        },
+        {
+          "lat": 33.74539220984549,
+          "lng": 72.7872597981649,
           "note": "Take the main stairs to the 2nd floor"
         }
       ],
@@ -182,20 +214,29 @@
       "source": "manual",
       "waypoints": [
         {
-          "lat": 33.76978303988501,
-          "lng": 72.7518
+          "lat": 33.742014559827524,
+          "lng": 72.78653598401897
         },
         {
-          "lat": 33.770861013295004,
-          "lng": 72.7518
+          "lat": 33.74235591807402,
+          "lng": 72.7867088351583
         },
         {
-          "lat": 33.770861013295004,
-          "lng": 72.75050320867909
+          "lat": 33.74272422565576,
+          "lng": 72.78676285113933
         },
         {
-          "lat": 33.77104067553,
-          "lng": 72.75050320867909
+          "lat": 33.74340694214876,
+          "lng": 72.78683847351279
+        },
+        {
+          "lat": 33.743505756378006,
+          "lng": 72.78639554246826,
+          "note": "Turn left towards the Admin Block"
+        },
+        {
+          "lat": 33.743757283507,
+          "lng": 72.78529361645505
         }
       ],
       "updatedAt": 1795854052111
@@ -205,20 +246,40 @@
       "source": "manual",
       "waypoints": [
         {
-          "lat": 33.76978303988501,
-          "lng": 72.7518
+          "lat": 33.742014559827524,
+          "lng": 72.78653598401897
         },
         {
-          "lat": 33.770861013295004,
-          "lng": 72.7518
+          "lat": 33.74235591807402,
+          "lng": 72.7867088351583
         },
         {
-          "lat": 33.770861013295004,
-          "lng": 72.75266452754727
+          "lat": 33.74272422565576,
+          "lng": 72.78676285113933
         },
         {
-          "lat": 33.772028817822495,
-          "lng": 72.75266452754727,
+          "lat": 33.74340694214876,
+          "lng": 72.78683847351279
+        },
+        {
+          "lat": 33.74432321954725,
+          "lng": 72.78696811186728
+        },
+        {
+          "lat": 33.74466457779374,
+          "lng": 72.78701132465211
+        },
+        {
+          "lat": 33.74481729069349,
+          "lng": 72.7865791968038
+        },
+        {
+          "lat": 33.745616787639236,
+          "lng": 72.78668722876587
+        },
+        {
+          "lat": 33.74533831117499,
+          "lng": 72.78734622373456,
           "note": "Office is at the end of the 1st floor corridor"
         }
       ],
@@ -229,20 +290,33 @@
       "source": "manual",
       "waypoints": [
         {
-          "lat": 33.76978303988501,
-          "lng": 72.7518
+          "lat": 33.742014559827524,
+          "lng": 72.78653598401897
         },
         {
-          "lat": 33.770861013295004,
-          "lng": 72.7518
+          "lat": 33.74235591807402,
+          "lng": 72.7867088351583
         },
         {
-          "lat": 33.770861013295004,
-          "lng": 72.7529887253775
+          "lat": 33.74272422565576,
+          "lng": 72.78676285113933
         },
         {
-          "lat": 33.77247797340999,
-          "lng": 72.7529887253775,
+          "lat": 33.74340694214876,
+          "lng": 72.78683847351279
+        },
+        {
+          "lat": 33.74432321954725,
+          "lng": 72.78696811186728,
+          "note": "Turn right onto the footpath"
+        },
+        {
+          "lat": 33.74430525332375,
+          "lng": 72.78761630363977
+        },
+        {
+          "lat": 33.74457474667624,
+          "lng": 72.7877999579753,
           "note": "Lab entrance is at the back of Block C"
         }
       ],

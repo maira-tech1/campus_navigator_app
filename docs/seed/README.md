@@ -57,7 +57,7 @@ What the rules allow:
 
 ## Notes
 
-- Coordinates are metre offsets from `AppConfig.campusCenter`, which is still a placeholder near
-  Wah town centre. When the real COMSATS Wah campus centre is set, regenerate the data by
-  logging in as admin and tapping **Load sample campus** (or ask to re-export this JSON).
+- Generated from `lib/core/data/seed_data.dart` (same data as **Load sample campus**). Positions
+  are traced from OpenStreetMap: Main Gate (`AppConfig.mainGate`) at the south end of the main
+  service road, pins on real building footprints, routes along mapped paths.
 - Keys are readable (`seed01`, `seed02`, ...). The app does not depend on key format.
