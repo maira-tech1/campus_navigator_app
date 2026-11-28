@@ -5,10 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import '../logic/nav_models.dart';
 import '../state/navigation_controller.dart';
 
-// TODO(strings): move to AppStrings.
-String _inMeters(String d) => 'in $d';
-String _forMeters(String d) => 'for $d';
-
 const _tabular = [FontFeature.tabularFigures()];
 
 /// Rounded Material icon for a step (a note on a corner shows its turn).
@@ -154,7 +150,7 @@ class _StepDistance extends ConsumerWidget {
     final theme = Theme.of(context);
     final d = GeoUtils.formatDistance(meters.toDouble());
     return Text(
-      isDepart ? _forMeters(d) : _inMeters(d),
+      isDepart ? AppStrings.forDistance(d) : AppStrings.inDistance(d),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: theme.textTheme.labelLarge?.copyWith(

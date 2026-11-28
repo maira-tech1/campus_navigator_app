@@ -104,7 +104,7 @@ class _ArrivalCardState extends State<ArrivalCard> {
                   const SizedBox(height: WfSpace.xl),
                   FilledButton(
                     onPressed: widget.onDone,
-                    child: const Text(_done, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    child: const Text(AppStrings.done, maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
                 ],
               ),
@@ -115,5 +115,3 @@ class _ArrivalCardState extends State<ArrivalCard> {
     );
   }
 }
-
-const _done = 'Done'; // TODO(strings)

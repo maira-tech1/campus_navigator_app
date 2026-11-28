@@ -7,11 +7,6 @@ import 'package:campusnav/features/visitor/navigation/ui/start_point_sheet.dart'
 
 import 'details_parts.dart';
 
-// TODO(strings): move to AppStrings.
-const _locationRemovedTitle = 'This location was removed';
-const _locationRemovedMessage = 'The admin deleted it while you were viewing it.';
-const _back = 'Back';
-
 enum _Load { loading, error, ready }
 
 /// `/visitor/locations/:id`: photo, section, info, mini map, route status and
@@ -38,9 +33,9 @@ class DetailsScreen extends ConsumerWidget {
     } else if (location == null) {
       body = EmptyState(
         Icons.wrong_location_rounded,
-        _locationRemovedTitle,
-        _locationRemovedMessage,
-        actionLabel: _back,
+        AppStrings.locationRemoved,
+        AppStrings.removedWhileViewing,
+        actionLabel: AppStrings.back,
         actionIcon: Icons.arrow_back_rounded,
         onAction: () => context.canPop() ? context.pop() : context.go('/visitor'),
       );

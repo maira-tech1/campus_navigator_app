@@ -1,17 +1,10 @@
-﻿import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:campusnav/core/core.dart';
-
-// TODO(strings): move to AppStrings.
-String _photoOf(String name) => 'Photo of $name';
-String _mapOf(String name) => 'Map showing $name';
-String _openSection(String name) => 'Open section $name';
-String _walkingRouteFrom(String start) => 'Walking route from $start';
-const _checkingRoute = 'Checking for a walking route';
 
 /// Same rule as the navigation path builder: the destination is appended
 /// when the recorded route stops more than this far from it.
@@ -48,7 +41,7 @@ class DetailsHeader extends ConsumerWidget {
           (MediaQuery.sizeOf(context).width * MediaQuery.devicePixelRatioOf(context)).round();
       content = Semantics(
         image: true,
-        label: _photoOf(location.name),
+        label: AppStrings.photoOf(location.name),
         child: AspectRatio(
           aspectRatio: 16 / 9,
           child: CachedNetworkImage(
@@ -95,7 +88,7 @@ class DetailsSectionLink extends ConsumerWidget {
       alignment: Alignment.centerLeft,
       child: Semantics(
         button: true,
-        label: _openSection(section.name),
+        label: AppStrings.openSection(section.name),
         excludeSemantics: true,
         child: InkWell(
           borderRadius: BorderRadius.circular(WfRadius.pill),
@@ -156,7 +149,7 @@ class DetailsMiniMap extends StatelessWidget {
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(WfRadius.lg);
     return Semantics(
-      label: _mapOf(location.name),
+      label: AppStrings.mapOf(location.name),
       child: Container(
         height: 180,
         foregroundDecoration: BoxDecoration(
@@ -206,7 +199,7 @@ class DetailsRouteCard extends ConsumerWidget {
         icon: Icons.route_rounded,
         iconColor: muted,
         title: AppStrings.route,
-        subtitle: _checkingRoute,
+        subtitle: AppStrings.checkingRoute,
       );
     }
     if (route == null || route.waypoints.length < 2) {
@@ -225,8 +218,11 @@ class DetailsRouteCard extends ConsumerWidget {
     return _StatusCard(
       icon: Icons.route_rounded,
       iconColor: WfColors.start,
-      title: _walkingRouteFrom(route.startName),
-      subtitle: '${GeoUtils.formatDistance(meters)} Â· ${GeoUtils.formatEta(meters)}',
+      title: AppStrings.walkingRouteFrom(route.startName),
+      subtitle: AppStrings.distanceAndEta(
+        GeoUtils.formatDistance(meters),
+        GeoUtils.formatEta(meters),
+      ),
     );
   }
 }

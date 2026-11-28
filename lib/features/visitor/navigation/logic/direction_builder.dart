@@ -1,3 +1,4 @@
+import 'package:campusnav/core/config/app_strings.dart';
 import 'package:campusnav/core/geo/geo_utils.dart';
 import 'package:campusnav/core/models/campus_location.dart';
 import 'package:latlong2/latlong.dart';
@@ -36,7 +37,7 @@ List<DirectionStep> buildSteps(
   final arriveNote = notesByIndex[last];
   final arrive = _Draft(
     kind: StepKind.arrive,
-    instruction: 'Arrive at ${dest.name}', // TODO(strings)
+    instruction: AppStrings.arriveAt(dest.name),
     detail: arriveNote ?? _orNull(dest.placeLine),
     index: last,
   );
@@ -45,8 +46,10 @@ List<DirectionStep> buildSteps(
   final drafts = <_Draft>[
     _Draft(
       kind: StepKind.depart,
-      instruction: 'Head ${GeoUtils.compassName(GeoUtils.bearingDegrees(path[0], path[1]))} '
-          'from $startName', // TODO(strings)
+      instruction: AppStrings.headFrom(
+        GeoUtils.compassName(GeoUtils.bearingDegrees(path[0], path[1])),
+        startName,
+      ),
       detail: notesByIndex[0],
       index: 0,
     ),
@@ -87,9 +90,9 @@ StepKind? turnKindFor(double angle) {
 }
 
 String _turnText(StepKind kind) => switch (kind) {
-      StepKind.left => 'Turn left', // TODO(strings)
-      StepKind.right => 'Turn right', // TODO(strings)
-      _ => 'Turn around', // TODO(strings)
+      StepKind.left => AppStrings.turnLeft,
+      StepKind.right => AppStrings.turnRight,
+      _ => AppStrings.turnAround,
     };
 
 String? _orNull(String s) => s.isEmpty ? null : s;
