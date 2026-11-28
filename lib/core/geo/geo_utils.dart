@@ -2,11 +2,13 @@ import 'dart:math';
 
 import 'package:latlong2/latlong.dart';
 
+import '../config/app_config.dart';
+
 /// Pure geometry helpers for campus navigation.
 abstract final class GeoUtils {
   static const double _earthRadius = 6371000;
   static const double _metersPerDegree = 111320;
-  static const double _walkSpeed = 1.35;
+  static const double _walkSpeed = AppConfig.walkingSpeedMps;
 
   static double _rad(double d) => d * pi / 180;
 
@@ -163,7 +165,7 @@ abstract final class GeoUtils {
     return '${(m / 1000).toStringAsFixed(1)} km';
   }
 
-  /// Walking ETA at 1.35 m/s.
+  /// Walking ETA at [AppConfig.walkingSpeedMps].
   static String formatEta(double m) {
     final seconds = m / _walkSpeed;
     if (seconds < 60) return '< 1 min walk';

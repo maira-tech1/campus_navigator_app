@@ -4,12 +4,13 @@ import '../design/tokens.dart';
 
 /// Icon + small label + value. Renders nothing when [value] is null/empty.
 class InfoRow extends StatelessWidget {
-  const InfoRow(this.icon, this.label, this.value, {super.key, this.onTap});
+  const InfoRow(this.icon, this.label, this.value, {super.key, this.onTap, this.maxLines = 3});
 
   final IconData icon;
   final String label;
   final String? value;
   final VoidCallback? onTap;
+  final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +51,7 @@ class InfoRow extends StatelessWidget {
                     ),
                     Text(
                       v,
-                      maxLines: 3,
+                      maxLines: maxLines,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodyLarge,
                     ),
