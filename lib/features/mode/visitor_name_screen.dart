@@ -7,9 +7,6 @@ import '../../core/design/tokens.dart';
 import 'app_prefs.dart';
 import 'visitor_session.dart';
 
-// TODO(strings): move to AppStrings.
-const _nameLabel = 'Your name';
-const _nameTooShort = 'Enter at least 2 characters';
 const _minName = 2;
 const _maxName = 40;
 
@@ -87,7 +84,7 @@ class _VisitorNameScreenState extends ConsumerState<VisitorNameScreen> {
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => _submit(),
                     decoration: const InputDecoration(
-                      labelText: _nameLabel,
+                      labelText: AppStrings.nameLabel,
                       helperText: AppStrings.nameHelper,
                       helperMaxLines: 2,
                     ),
@@ -161,7 +158,7 @@ class _NameError extends StatelessWidget {
                         const SizedBox(width: WfSpace.xs),
                         Expanded(
                           child: Text(
-                            _nameTooShort,
+                            AppStrings.nameTooShort,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.error,
                             ),

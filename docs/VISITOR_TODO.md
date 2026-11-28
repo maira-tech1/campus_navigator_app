@@ -1,33 +1,52 @@
-# Visitor mode: open items that depend on Admin mode / setup
+# Visitor mode: open items
 
-Visitor mode is built and reads live data, but these items need the admin side (Member A) or console setup.
+Visitor mode is complete and reads live data. Admin mode is merged, so most earlier blockers are gone.
+What is left is setup on the Firebase console, one seed fix for Member A, and checks with two phones.
 
-## Blocked on Admin mode
-- [ ] **Sample campus data**: Visitor screens stay empty until the admin taps "Load sample campus"
-      (`seedSampleCampus()`, needs admin login because writes are admin-only).
-- [ ] **Admin login route** `/admin/login` + dashboard `/admin`: the "Admin mode" button on visitor home
-      and the "I'm an admin" card go there; until admin routes exist they show the router error page.
-- [ ] **Routes for locations**: "Route ready" on details and the drawn route in navigation need
-      routes created in the admin route editor (seed gives 4; others show the direct path fallback).
-- [ ] **Photos**: details header and list thumbnails show photos only after the admin uploads them
-      (Cloudinary `drmq6kiqn` / preset `nav_app`). Icon fallback is shown until then.
-- [ ] **Visitor log screen** `/admin/visitors`: visitor mode already writes visits and navigations;
-      the admin screen that lists them is Member A's.
+## Done (admin merge + visitor clean-up)
+- [x] Sample campus: admin "Load sample campus" writes 4 sections, 8 locations and 5 routes on the real
+      OSM campus (`seed_data.dart`, `docs/seed/sample_campus.json`).
+- [x] Admin routes `/admin/login`, `/admin`, `/admin/visitors` exist. The visitor "Admin mode" button and the
+      "I'm an admin" card land on them.
+- [x] Route editor, photo upload (Cloudinary) and visitor log screen are built by Member A.
+- [x] `AppConfig.campusCenter` and `AppConfig.mainGate` are the real campus points. Visitor fallback start
+      (no route) uses `AppConfig.mainGate`. The off-campus check still uses distance from `campusCenter`.
+- [x] Old seed issue (Room A-101 note on a right turn) is gone with the new seed.
+- [x] Shared strings: every visitor and mode-select string now lives in `AppStrings`. No `TODO(strings)` left.
+      Wording is unified where it differed ("The admin deleted it…", "Location permission is off.").
+- [x] Admin "Switch to visitor mode" opens `/visitor` with no visitor session. The greeting is hidden and no
+      navigation is logged (covered by `test/features/mode/visitor_session_test.dart`).
 
-- [ ] **Seed fix (Member A, `seed_data.dart`)**: Room A-101's note "Turn left at the fountain" sits on a
-      right turn; the left turn is one waypoint earlier. Move the note to waypoint (-60,-60)'s previous
-      vertex or reword it so the step card matches the actual turn.
-- [ ] **Shared strings**: visitor screens keep a few private consts marked `// TODO(strings)`;
-      move them into `AppStrings` with Member A's agreement.
+## For Member A (admin-owned files, not changed by the visitor side)
+- [ ] **Seed note on a straight vertex** (`seed_data.dart`, Main Examination Hall): the note
+      "Turn left towards the Admin Block" sits on waypoint (-18, -104), where the path goes straight (0°).
+      The real left turn (-80°) is one waypoint earlier at (23, -115), so the visitor sees "Turn left" and then
+      "Turn left towards the Admin Block" 42 m later. Move the note to (23, -115).
+- [ ] *(Minor)* The first leg from Main Gate (-5, -270) to (11, -232) has a bearing of about 23°, so every
+      seeded route starts with "Head north-east from Main Gate" even though the road runs almost north.
+      Moving the first waypoint about 1 m west (for example (10, -232)) makes it read "Head north".
+- [ ] Admin screens still use some inline literals that now exist in `AppStrings`: `'Settings'`
+      (location form, map picker, route editor), `'Back'` (login, route editor). Switch them to
+      `AppStrings.settings` / `AppStrings.back`. Their location-permission snackbars can reuse
+      `AppStrings.locationPermissionOff`.
+- [ ] *(Optional)* "Switch to visitor mode" does not save `last_mode`, so the next launch opens admin mode
+      again. This may be intended.
 
 ## Setup (console)
-- [ ] `AppConfig.adminEmail` = real admin email; same email in the RTDB rules (contract section 7).
-- [ ] Paste RTDB rules from contract section 7 (visitors must be able to create `/visits`).
-- [ ] `AppConfig.campusCenter` = real COMSATS Wah campus centre; Main Gate offset (0, -180) checked on site.
+- [ ] Create the admin user `admin@campusnav.app` in Firebase Auth, or change `AppConfig.adminEmail` and
+      `docs/seed/database.rules.json` together to the real email.
+- [ ] Deploy the rules (`firebase deploy --only database`, `firebase.json` points at
+      `docs/seed/database.rules.json`). Visitors need them to create `/visits`.
+- [ ] Walk the seeded Main Gate and routes on site once and adjust pins if a footpath differs from OSM.
 - [ ] Windows Developer Mode on (needed for `flutter run` with plugins).
 
 ## Verify together (integration, two phones)
-- [ ] Admin creates a section -> appears live on visitor home.
-- [ ] Admin adds location + route -> visitor details shows "Route ready" and navigation draws it.
-- [ ] Visitor enters name -> appears in admin visitor log; starting navigation adds the destination.
-- [ ] Delete section/location while visitor has it open -> visitor shows the "was removed" state.
+- [ ] Admin creates a section, and it appears live on visitor home.
+- [ ] Admin adds a location and route. Visitor details shows "Walking route from …" and navigation draws it.
+- [ ] Visitor enters a name, and it appears in the admin visitor log. Starting navigation adds the destination.
+- [ ] Guest visitor shows as "Guest" in the log.
+- [ ] Delete a section or location while the visitor has it open. Visitor shows the "was removed" state
+      (details, section list and navigation screen).
+- [ ] Admin uploads a photo. Visitor list thumbnail and details header update.
+- [ ] Offline: turn on airplane mode on the visitor phone. The offline banner shows and saved data stays browsable.
+- [ ] GPS start on campus: deny permission once, then allow. The visitor falls back to Main Gate with a snackbar.

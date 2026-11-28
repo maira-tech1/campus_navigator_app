@@ -14,7 +14,7 @@ const double appendDestMeters = 10;
 /// Consecutive points closer than this are merged.
 const double minPointGapMeters = 2;
 
-/// Default start when no route exists: Main Gate, 180 m south of the centre.
+/// Default start when no route exists: the campus Main Gate.
 const LatLng fallbackStart = AppConfig.mainGate;
 
 /// Builds the walking plan to [dest].

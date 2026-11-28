@@ -13,13 +13,6 @@ import 'arrival_card.dart';
 import 'nav_bottom_panel.dart';
 import 'step_card.dart';
 
-// TODO(strings): move to AppStrings.
-const _finding = 'Finding your position…';
-const _recenter = 'Recenter';
-const _removedTitle = 'This location was removed';
-const _removedMessage = 'The campus admin deleted it while you were navigating.';
-const _back = 'Back';
-
 /// Route padding when fitting the camera, plus room for the floating overlays.
 const double _fitPadding = 64;
 const double _stepCardRoom = 112;
@@ -151,7 +144,7 @@ class _NavigationScreenState extends ConsumerState<NavigationScreen> {
           action: action == null
               ? null
               : SnackBarAction(
-                  label: 'Settings', // TODO(strings)
+                  label: AppStrings.settings,
                   onPressed: () => _controller.openSettings(action),
                 ),
         ),
@@ -182,9 +175,9 @@ class _NavigationScreenState extends ConsumerState<NavigationScreen> {
           child: failure == NavFailure.removed
               ? EmptyState(
                   Icons.location_off_rounded,
-                  _removedTitle,
-                  _removedMessage,
-                  actionLabel: _back,
+                  AppStrings.locationRemoved,
+                  AppStrings.removedWhileNavigating,
+                  actionLabel: AppStrings.back,
                   onAction: _leave,
                 )
               : ErrorView(AppStrings.somethingWentWrong, () => ref.invalidate(provider)),
@@ -361,7 +354,7 @@ class _BottomArea extends ConsumerWidget {
             padding: const EdgeInsets.only(right: WfSpace.gutter, bottom: WfSpace.md),
             child: FloatingActionButton.small(
               heroTag: null,
-              tooltip: _recenter,
+              tooltip: AppStrings.recenter,
               onPressed: onRecenter,
               child: const Icon(Icons.my_location_rounded),
             ),
@@ -399,7 +392,7 @@ class _LocatingOverlay extends StatelessWidget {
                 const SizedBox(width: WfSpace.md),
                 Flexible(
                   child: Text(
-                    _finding,
+                    AppStrings.findingPosition,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodyLarge,

@@ -5,12 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import '../state/navigation_controller.dart';
 import 'steps_sheet.dart';
 
-// TODO(strings): move to AppStrings.
-const _steps = 'Steps';
-const _fitRoute = 'Fit route';
-const _end = 'End';
-const _simSpeed = 'Simulated walk';
-
 const _tabular = [FontFeature.tabularFigures()];
 
 /// Bottom panel during navigation: remaining distance and ETA, destination,
@@ -56,13 +50,13 @@ class NavBottomPanel extends StatelessWidget {
                     child: FilledButton.tonalIcon(
                       onPressed: () => showStepsSheet(context, args),
                       icon: const Icon(Icons.format_list_bulleted_rounded),
-                      label: const Text(_steps, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      label: const Text(AppStrings.steps, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ),
                   ),
                   const SizedBox(width: WfSpace.sm),
                   IconButton.outlined(
                     onPressed: onFitRoute,
-                    tooltip: _fitRoute,
+                    tooltip: AppStrings.fitRoute,
                     constraints: const BoxConstraints.tightFor(width: 52, height: 52),
                     icon: const Icon(Icons.zoom_out_map_rounded),
                   ),
@@ -70,7 +64,7 @@ class NavBottomPanel extends StatelessWidget {
                   Expanded(
                     child: OutlinedButton(
                       onPressed: onEnd,
-                      child: const Text(_end, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      child: const Text(AppStrings.end, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ),
                   ),
                 ],
@@ -95,7 +89,7 @@ class _Remaining extends ConsumerWidget {
       navigationControllerProvider(args).select((s) => s.progress?.remaining.round() ?? 0),
     ).toDouble();
     return Text(
-      '${GeoUtils.formatDistance(meters)} · ${GeoUtils.formatEta(meters)}',
+      AppStrings.distanceAndEta(GeoUtils.formatDistance(meters), GeoUtils.formatEta(meters)),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: Theme.of(context).textTheme.titleMedium?.copyWith(fontFeatures: _tabular),
@@ -165,7 +159,7 @@ class _SpeedRow extends ConsumerWidget {
           const SizedBox(width: WfSpace.sm),
           Expanded(
             child: Text(
-              _simSpeed,
+              AppStrings.simulatedWalk,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodyMedium,
@@ -178,7 +172,7 @@ class _SpeedRow extends ConsumerWidget {
               for (final s in navSpeeds)
                 ButtonSegment(
                   value: s,
-                  label: Text('${s}x', style: const TextStyle(fontFeatures: _tabular)),
+                  label: Text(AppStrings.speedMultiplier(s), style: const TextStyle(fontFeatures: _tabular)),
                 ),
             ],
             selected: {speed},

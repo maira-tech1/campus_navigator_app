@@ -5,14 +5,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../logic/nav_models.dart';
 
-// TODO(strings): move to AppStrings.
-const _title = 'Choose a start point';
-const _providedStart = 'Provided start point';
-const _usesGps = 'Uses GPS';
-const _simulateLabel = 'Simulate walk';
-const _simulateHint = 'Use indoors or when GPS is weak';
-const _start = 'Start';
-
 /// Asks where the walk starts and whether to simulate it, then opens the
 /// navigation screen for [locationId].
 Future<void> showStartPointSheet(BuildContext context, {required String locationId}) async {
@@ -60,7 +52,7 @@ class _StartPointSheetState extends ConsumerState<_StartPointSheet> {
           Padding(
             padding: const EdgeInsets.fromLTRB(WfSpace.gutter, 0, WfSpace.gutter, WfSpace.sm),
             child: Text(
-              _title,
+              AppStrings.chooseStartPoint,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.titleLarge,
@@ -77,12 +69,12 @@ class _StartPointSheetState extends ConsumerState<_StartPointSheet> {
                 RadioListTile<StartMode>(
                   value: StartMode.route,
                   title: Text(startName, maxLines: 1, overflow: TextOverflow.ellipsis),
-                  subtitle: const Text(_providedStart, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  subtitle: const Text(AppStrings.providedStartPoint, maxLines: 1, overflow: TextOverflow.ellipsis),
                 ),
                 const RadioListTile<StartMode>(
                   value: StartMode.gps,
                   title: Text(AppStrings.myLocation, maxLines: 1, overflow: TextOverflow.ellipsis),
-                  subtitle: Text(_usesGps, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  subtitle: Text(AppStrings.usesGps, maxLines: 1, overflow: TextOverflow.ellipsis),
                 ),
               ],
             ),
@@ -91,15 +83,15 @@ class _StartPointSheetState extends ConsumerState<_StartPointSheet> {
           SwitchListTile(
             value: _simulate,
             onChanged: (v) => setState(() => _simulate = v),
-            title: const Text(_simulateLabel, maxLines: 1, overflow: TextOverflow.ellipsis),
-            subtitle: const Text(_simulateHint, maxLines: 2, overflow: TextOverflow.ellipsis),
+            title: const Text(AppStrings.simulateWalk, maxLines: 1, overflow: TextOverflow.ellipsis),
+            subtitle: const Text(AppStrings.simulateWalkHint, maxLines: 2, overflow: TextOverflow.ellipsis),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(WfSpace.gutter, WfSpace.lg, WfSpace.gutter, 0),
             child: FilledButton.icon(
               onPressed: () => Navigator.of(context).pop((mode: _mode, simulate: _simulate)),
               icon: const Icon(Icons.navigation_rounded),
-              label: const Text(_start, maxLines: 1, overflow: TextOverflow.ellipsis),
+              label: const Text(AppStrings.start, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
           ),
         ],

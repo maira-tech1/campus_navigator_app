@@ -76,7 +76,7 @@ class _StepTile extends StatelessWidget {
     final scheme = theme.colorScheme;
     final detail = step.detail;
     final length = step.length > 0 ? GeoUtils.formatDistance(step.length) : null;
-    final subtitle = [?detail, ?length].join(' · ');
+    final subtitle = [?detail, ?length].join(AppStrings.separator);
 
     return ListTile(
       selected: active,

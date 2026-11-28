@@ -90,15 +90,6 @@ final navigationControllerProvider =
   NavigationController.new,
 );
 
-// TODO(strings): move these to AppStrings.
-const _msgOffCampus = 'You seem to be off campus.';
-const _msgServiceOff = 'Location is off.';
-const _msgDenied = 'Location permission denied.';
-const _msgNoFix = 'Could not find your position.';
-const _msgSignalLost = 'GPS signal lost.';
-const _msgSimulating = 'Simulating the walk.';
-String _msgStartingFrom(String name) => 'Starting from $name.';
-
 enum _GpsAccess { ok, serviceOff, denied, deniedForever }
 
 class NavigationController extends Notifier<NavState> {
@@ -203,7 +194,9 @@ class NavigationController extends Notifier<NavState> {
         if (access != _GpsAccess.ok) {
           _post(
             _fallbackText(
-              access == _GpsAccess.serviceOff ? _msgServiceOff : _msgDenied,
+              access == _GpsAccess.serviceOff
+                  ? AppStrings.locationServiceOff
+                  : AppStrings.locationPermissionOff,
               startChanged: mode == StartMode.gps,
               simForced: !simulate,
               startName: startName,
@@ -220,12 +213,12 @@ class NavigationController extends Notifier<NavState> {
           gps = await _currentPosition();
           if (!ref.mounted) return;
           if (gps == null) {
-            _post(_fallbackText(_msgNoFix, startChanged: true, simForced: false, startName: startName));
+            _post(_fallbackText(AppStrings.noPositionFix, startChanged: true, simForced: false, startName: startName));
             mode = StartMode.route;
           } else if (GeoUtils.distanceMeters(gps, AppConfig.campusCenter) >
               AppConfig.offCampusMeters) {
             // Off campus, real GPS tracking cannot reach the destination.
-            _post(_fallbackText(_msgOffCampus,
+            _post(_fallbackText(AppStrings.offCampus,
                 startChanged: true, simForced: !simulate, startName: startName));
             mode = StartMode.route;
             gps = null;
@@ -345,7 +338,7 @@ class NavigationController extends Notifier<NavState> {
   void _onGpsError() {
     final plan = state.plan;
     if (!ref.mounted || plan == null || state.isSimulated) return;
-    _post('$_msgSignalLost $_msgSimulating');
+    _post('${AppStrings.gpsSignalLost} ${AppStrings.simulatingWalk}');
     state = state.copyWith(isSimulated: true);
     _listen(_simulated(plan, state.progress?.along ?? 0));
   }
@@ -372,7 +365,7 @@ class NavigationController extends Notifier<NavState> {
   }) =>
       [
         reason,
-        if (startChanged) _msgStartingFrom(startName),
-        if (simForced) _msgSimulating,
+        if (startChanged) AppStrings.startingFrom(startName),
+        if (simForced) AppStrings.simulatingWalk,
       ].join(' ');
 }

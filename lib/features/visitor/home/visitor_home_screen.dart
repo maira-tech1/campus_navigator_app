@@ -8,11 +8,6 @@ import 'package:campusnav/features/mode/visitor_session.dart';
 
 import '../search/search_bar_shell.dart';
 
-// TODO(strings): move to AppStrings.
-const _title = 'Where do you need to go?';
-const _browseBySection = 'Browse by section';
-const _noSectionsMessage = 'Campus locations will appear here as soon as the admin adds them.';
-
 /// `/visitor`: campus heading, search entry and the live section grid.
 class VisitorHomeScreen extends StatelessWidget {
   const VisitorHomeScreen({super.key});
@@ -58,7 +53,7 @@ class VisitorHomeScreen extends StatelessWidget {
                         child: Semantics(
                           header: true,
                           child: Text(
-                            _browseBySection,
+                            AppStrings.browseBySection,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context).textTheme.titleMedium,
@@ -96,7 +91,7 @@ class _Header extends StatelessWidget {
         const SizedBox(height: WfSpace.xs),
         Semantics(
           header: true,
-          child: Text(_title, maxLines: 3, overflow: TextOverflow.ellipsis, style: text.headlineSmall),
+          child: Text(AppStrings.visitorHomeTitle, maxLines: 3, overflow: TextOverflow.ellipsis, style: text.headlineSmall),
         ),
         const _Greeting(),
       ],
@@ -152,7 +147,7 @@ class _SectionsSliver extends ConsumerWidget {
         if (list.isEmpty) {
           return const SliverFillRemaining(
             hasScrollBody: false,
-            child: EmptyState(Icons.map_rounded, AppStrings.noSectionsTitle, _noSectionsMessage),
+            child: EmptyState(Icons.map_rounded, AppStrings.noSectionsTitle, AppStrings.noSectionsMessage),
           );
         }
         return SliverPadding(

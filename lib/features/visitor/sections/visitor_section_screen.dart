@@ -4,12 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:campusnav/core/core.dart';
 
-// TODO(strings): move to AppStrings.
-const _search = 'Search';
-const _sectionRemovedTitle = 'This section was removed';
-const _sectionRemovedMessage = 'The admin deleted it while you were viewing it.';
-const _backToSections = 'Back to sections';
-
 /// Aligns list dividers with the tile text (gutter + thumb + gap).
 const _dividerIndent = WfSpace.gutter + WfSize.thumb + WfSpace.md;
 
@@ -75,9 +69,9 @@ class _SectionBody extends ConsumerWidget {
     if (section == null) {
       return EmptyState(
         Icons.folder_off_rounded,
-        _sectionRemovedTitle,
-        _sectionRemovedMessage,
-        actionLabel: _backToSections,
+        AppStrings.sectionRemoved,
+        AppStrings.removedWhileViewing,
+        actionLabel: AppStrings.backToSections,
         actionIcon: Icons.grid_view_rounded,
         onAction: () => context.go('/visitor'),
       );
@@ -144,7 +138,7 @@ class _LocationList extends ConsumerWidget {
             SectionStyle.of(section.iconKey).icon,
             AppStrings.noLocationsIn(section.name),
             AppStrings.noLocationsMessage,
-            actionLabel: _search,
+            actionLabel: AppStrings.search,
             actionIcon: Icons.search_rounded,
             onAction: () => context.push('/visitor/search'),
           );

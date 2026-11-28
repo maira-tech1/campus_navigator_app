@@ -7,14 +7,6 @@ import 'package:campusnav/core/core.dart';
 import 'search_bar_shell.dart';
 import 'search_providers.dart';
 
-// TODO(strings): move to AppStrings.
-const _helper = 'Search by room, teacher, lab or building';
-const _tryLabel = 'Try searching for';
-const _suggestions = ['Lab', 'Exam hall', 'Dr.', 'Block A'];
-const _clearSearch = 'Clear search';
-const _browseSections = 'Browse sections';
-String _resultsCount(int n) => n == 1 ? '1 result' : '$n results';
-
 /// `/visitor/search`: live search across every location.
 class SearchScreen extends StatelessWidget {
   const SearchScreen({super.key});
@@ -103,7 +95,7 @@ class _SearchFieldState extends ConsumerState<_SearchField> {
               builder: (context, value, _) => value.text.isEmpty
                   ? const SizedBox.shrink()
                   : IconButton(
-                      tooltip: _clearSearch,
+                      tooltip: AppStrings.clearSearch,
                       icon: const Icon(Icons.close_rounded),
                       onPressed: notifier.clear,
                     ),
@@ -135,15 +127,15 @@ class _Suggestions extends ConsumerWidget {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.fromLTRB(WfSpace.gutter, WfSpace.sm, WfSpace.gutter, WfSpace.xl),
       children: [
-        Text(_helper, style: text.bodyMedium),
+        Text(AppStrings.searchHelper, style: text.bodyMedium),
         const SizedBox(height: WfSpace.xl),
-        Text(_tryLabel, style: text.titleMedium),
+        Text(AppStrings.searchTryLabel, style: text.titleMedium),
         const SizedBox(height: WfSpace.sm),
         Wrap(
           spacing: WfSpace.sm,
           runSpacing: WfSpace.xs,
           children: [
-            for (final s in _suggestions)
+            for (final s in AppStrings.searchSuggestions)
               ActionChip(
                 key: ValueKey(s),
                 avatar: const Icon(Icons.search_rounded, size: WfSize.iconSm),
@@ -176,7 +168,7 @@ class _Results extends ConsumerWidget {
             Icons.search_off_rounded,
             AppStrings.noResultsFor(q),
             AppStrings.noResultsMessage,
-            actionLabel: _browseSections,
+            actionLabel: AppStrings.browseSections,
             actionIcon: Icons.grid_view_rounded,
             onAction: () => context.canPop() ? context.pop() : context.go('/visitor'),
           );
@@ -203,7 +195,7 @@ class _ResultList extends StatelessWidget {
           child: Semantics(
             liveRegion: true,
             child: Text(
-              _resultsCount(hits.length),
+              AppStrings.resultsCount(hits.length),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: text.bodyMedium?.copyWith(
